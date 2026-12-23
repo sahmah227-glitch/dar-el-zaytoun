@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { DishCard } from "@/components/DishCard";
 import { HoursList } from "@/components/HoursList";
+import { MapEmbed } from "@/components/MapEmbed";
 import { MobileReserveBar } from "@/components/MobileReserveBar";
 import { Reveal } from "@/components/Reveal";
 import { SectionHeading } from "@/components/SectionHeading";
@@ -177,36 +178,23 @@ export default async function HomePage() {
             </div>
           </div>
 
-          <Reveal className="relative overflow-hidden rounded-[2rem] bg-panel p-7 text-espresso shadow-soft sm:p-9">
-            <div className="pointer-events-none absolute inset-0 opacity-[0.08] [background-image:radial-gradient(circle_at_1px_1px,white_1px,transparent_0)] [background-size:20px_20px]"/>
-            <div className="pointer-events-none absolute -top-16 -end-10 h-48 w-48 rounded-full bg-gold/20 blur-3xl"/>
-            <div className="relative flex h-full flex-col justify-between">
+          <Reveal className="relative">
+            <MapEmbed
+              lat={restaurant.address.lat}
+              lng={restaurant.address.lng}
+              zoom={16}
+              address={restaurant.address.full}
+              directionsUrl={restaurant.address.directionsUrl}
+              className="aspect-[4/3] w-full"
+            />
+            <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-espresso/10 bg-surface px-5 py-4">
               <div>
-                <span className="grid h-11 w-11 place-items-center rounded-full border border-gold/40 text-gold">
-                  <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" aria-hidden="true">
-                    <path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11Z" stroke="currentColor" strokeWidth="1.5"/>
-                    <circle cx="12" cy="10" r="2.4" stroke="currentColor" strokeWidth="1.5"/>
-                  </svg>
-                </span>
-                <p className="mt-5 font-latin text-[0.7rem] uppercase tracking-[0.34em] text-gold/80">
-                  Cairo · Maadi
-                </p>
-                <p className="mt-2 font-display text-3xl leading-snug sm:text-4xl">
-                  {restaurant.address.line1}
-                </p>
-                <p className="mt-2 text-sm text-espresso/70">{restaurant.address.line2}</p>
-                <p className="mt-4 text-xs leading-relaxed text-espresso/50">
-                  على بعد دقايق مشي من مترو المعادي، في شارع ٩. في انتظارك من أول اليوم.
-                </p>
+                <p className="font-display text-xl text-espresso">{restaurant.address.line1}</p>
+                <p className="mt-0.5 text-sm text-espresso/60">{restaurant.address.line2}</p>
               </div>
-              <div className="mt-7 flex flex-wrap gap-2">
-                <a href={restaurant.address.directionsUrl} target="_blank" rel="noreferrer noopener" className="btn-gold px-5 py-2.5 text-sm">
-                  الاتجاهات على الخريطة
-                </a>
-                <Link href="/contact" className="btn-light-outline px-5 py-2.5 text-sm">
-                  صفحة التواصل
-                </Link>
-              </div>
+              <Link href="/contact" className="btn-outline px-4 py-2 text-sm">
+                صفحة التواصل
+              </Link>
             </div>
           </Reveal>
         </div>

@@ -41,8 +41,8 @@ export function SiteHeader() {
     }, [open]);
     const transparent = isHome && !scrolled && !open;
     return (<header className={`fixed inset-x-0 top-0 z-50 transition duration-500 ${transparent
-            ? "bg-transparent"
-            : "border-b border-espresso/10 bg-cream/90 shadow-[0_10px_30px_-24px_rgba(36,22,16,0.6)] backdrop-blur-md"}`}>
+            ? "bg-gradient-to-b from-cream via-cream/70 to-transparent pb-8"
+            : "border-b border-espresso/10 bg-cream/95 shadow-[0_10px_30px_-24px_rgba(0,0,0,0.85)] backdrop-blur-md"}`}>
       <div className={`shell flex items-center justify-between gap-4 transition-[height] duration-500 ${scrolled ? "h-14 sm:h-16" : "h-16 sm:h-20"}`}>
         <Link href="/" aria-label={`${restaurant.nameAr} — الرئيسية`} className={`flex items-center gap-3 transition ${transparent ? "text-espresso" : "text-espresso"}`}>
           <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-full border sm:h-11 sm:w-11 ${transparent ? "border-espresso/35 text-gold" : "border-brass/35 text-brass"}`}>
