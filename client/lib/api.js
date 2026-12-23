@@ -36,8 +36,14 @@ export async function apiFetch(path, { method = "GET", body, headers, cookie } =
 }
 
 export async function fetchDishes() {
-  const { dishes } = await apiFetch("/api/dishes");
-  return dishes;
+  try {
+    const { dishes } = await apiFetch("/api/dishes");
+    return dishes;
+  } catch (error) {
+    // الـ API واقع أو لسه بيقوم — بنعرض حالة فاضية بدل صفحة خطأ
+    console.warn("[api] مش قادر أجيب المنيو:", error.message);
+    return [];
+  }
 }
 
 export async function fetchDish(slug) {
