@@ -1,0 +1,57 @@
+"use client";
+
+import { useRouter } from "next/navigation";
+import { useState } from "react";
+import { AdminDashboard } from "@/components/AdminDashboard";
+import { AdminDishes } from "@/components/AdminDishes";
+
+const SECTIONS = [
+  { id: "reservations", label: "الحجوزات" },
+  { id: "dishes", label: "الأطباق" },
+];
+
+export function AdminPanel() {
+  const router = useRouter();
+  const [section, setSection] = useState("reservations");
+
+  async function logout() {
+    await fetch("/api/admin/logout", { method: "POST" });
+    router.refresh();
+  }
+
+  return (
+    <div>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <p className="eyebrow-ar">لوحة الإدارة</p>
+          <h1 className="mt-1 text-2xl text-espresso sm:text-3xl">إدارة الدار</h1>
+        </div>
+        <button type="button" onClick={logout} className="btn-dark px-4 py-2 text-sm">
+          خروج
+        </button>
+      </div>
+
+      <div className="mt-5 flex gap-2 border-b border-espresso/10 pb-3">
+        {SECTIONS.map((item) => (
+          <button
+            key={item.id}
+            type="button"
+            onClick={() => setSection(item.id)}
+            aria-pressed={section === item.id}
+            className={`rounded-full px-5 py-2 text-sm font-bold transition ${
+              section === item.id
+                ? "bg-espresso text-cream"
+                : "border border-espresso/15 bg-white text-espresso/70 hover:border-espresso/35"
+            }`}
+          >
+            {item.label}
+          </button>
+        ))}
+      </div>
+
+      <div className="mt-7">
+        {section === "reservations" ? <AdminDashboard /> : <AdminDishes />}
+      </div>
+    </div>
+  );
+}
