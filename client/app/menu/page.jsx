@@ -2,7 +2,7 @@ import { MenuBrowser } from "@/components/MenuBrowser";
 import { MobileReserveBar } from "@/components/MobileReserveBar";
 import { categories } from "@/data/restaurant";
 import { fetchDishes } from "@/lib/api";
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 export const metadata = {
     title: "المنيو",
     description: "منيو دار الزيتون: مقبلات، أطباق رئيسية، مشويات على الفحم، حلويات ومشروبات.",

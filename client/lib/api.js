@@ -13,7 +13,7 @@ class ApiError extends Error {
   }
 }
 
-export async function apiFetch(path, { method = "GET", body, headers, cookie } = {}) {
+export async function apiFetch(path, { method = "GET", body, headers, cookie, revalidate, tags } = {}) {
   const response = await fetch(`${API_URL}${path}`, {
     method,
     headers: {
@@ -22,7 +22,7 @@ export async function apiFetch(path, { method = "GET", body, headers, cookie } =
       ...headers,
     },
     body: body ? JSON.stringify(body) : undefined,
-    cache: "no-store",
+    ...(revalidate ? { next: { revalidate, tags: tags || [] } } : { cache: "no-store" }),
     credentials: "include",
   });
 
@@ -37,7 +37,7 @@ export async function apiFetch(path, { method = "GET", body, headers, cookie } =
 
 export async function fetchDishes() {
   try {
-    const { dishes } = await apiFetch("/api/dishes");
+    const { dishes } = await apiFetch("/api/dishes", { revalidate: 300, tags: ["dishes"] });
     return dishes;
   } catch (error) {
     // الـ API واقع أو لسه بيقوم — بنعرض حالة فاضية بدل صفحة خطأ
@@ -48,7 +48,7 @@ export async function fetchDishes() {
 
 export async function fetchDish(slug) {
   try {
-    const { dish } = await apiFetch(`/api/dishes/${encodeURIComponent(slug)}`);
+    const { dish } = await apiFetch(`/api/dishes/${encodeURIComponent(slug)}`, { revalidate: 300, tags: ["dishes"] });
     return dish;
   } catch (error) {
     if (error.status === 404) return null;

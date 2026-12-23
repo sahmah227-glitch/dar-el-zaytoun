@@ -4,7 +4,7 @@ import { restaurant, hoursGroups, categories } from "@/data/restaurant";
 export async function fetchSettings() {
   const url = `${process.env.API_URL || process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000"}/api/settings`;
   try {
-    const response = await fetch(url, { cache: "no-store" });
+    const response = await fetch(url, { next: { revalidate: 300, tags: ["restaurant-settings"] } });
     if (!response.ok) throw new Error(`status ${response.status}`);
     const data = await response.json();
     if (!data?.settings) throw new Error("empty settings");

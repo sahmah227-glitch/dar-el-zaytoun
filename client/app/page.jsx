@@ -9,7 +9,8 @@ import { restaurant } from "@/data/restaurant";
 import { fetchDishes } from "@/lib/api";
 import { formatTime } from "@/lib/format";
 import { cairoNow, hoursByDay, isOpenNow, nextOpening } from "@/lib/hours";
-export const dynamic = "force-dynamic";
+// ISR: الصفحة بتتحدث كل دقيقة (فيها حالة "مفتوح دلوقتي")
+export const revalidate = 60;
 export default async function HomePage() {
     const allDishes = await fetchDishes();
     const featured = allDishes.filter((dish) => dish.featured).slice(0, 6);

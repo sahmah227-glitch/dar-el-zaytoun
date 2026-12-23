@@ -1,4 +1,5 @@
 import { getSettings, updateSettings } from "../lib/settings.js";
+import { triggerRevalidate } from "../lib/revalidate.js";
 
 export async function getPublicSettings(req, res, next) {
   try {
@@ -20,7 +21,9 @@ export async function patchSettings(req, res, next) {
     if (Object.keys(patch).length === 0) {
       return res.status(422).json({ ok: false, error: "مفيش أي حقل للتحديث" });
     }
-    res.json({ ok: true, settings: await updateSettings(patch) });
+    const settings = await updateSettings(patch);
+    await triggerRevalidate({ tags: ["restaurant-settings"], paths: ["/"] });
+    res.json({ ok: true, settings });
   } catch (error) {
     return next(error);
   }

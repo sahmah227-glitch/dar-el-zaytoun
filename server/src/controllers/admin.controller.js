@@ -1,6 +1,7 @@
 import { ADMIN_COOKIE, ADMIN_SESSION_TTL, checkPassword, createSessionToken } from "../lib/auth.js";
 import { createDish, deleteDish, dishInputSchema, listDishes, setDishAvailability, updateDish } from "../lib/dishes.js";
 import { getStats, listReservations, updateReservationStatus } from "../lib/reservations.js";
+import { triggerRevalidate } from "../lib/revalidate.js";
 
 const ALLOWED_STATUS = new Set(["pending", "confirmed", "cancelled"]);
 
@@ -79,6 +80,7 @@ export async function postAdminDish(req, res, next) {
   }
   try {
     const dish = await createDish(parsed.data);
+    await triggerRevalidate({ tags: ["dishes"], paths: ["/menu", "/"] });
     return res.status(201).json({ ok: true, dish });
   } catch (error) {
     return next(error);
@@ -91,6 +93,7 @@ export async function patchAdminDish(req, res, next) {
     if (typeof body.available === "boolean" && Object.keys(body).length === 1) {
       const dish = await setDishAvailability(req.params.slug, body.available);
       if (!dish) return res.status(404).json({ ok: false, error: "الطبق مش موجود" });
+      await triggerRevalidate({ tags: ["dishes"], paths: ["/menu", "/"] });
       return res.json({ ok: true, dish });
     }
     const parsed = dishInputSchema.safeParse(body);
@@ -99,6 +102,7 @@ export async function patchAdminDish(req, res, next) {
     }
     const dish = await updateDish(req.params.slug, parsed.data);
     if (!dish) return res.status(404).json({ ok: false, error: "الطبق مش موجود" });
+    await triggerRevalidate({ tags: ["dishes"], paths: ["/menu", "/"] });
     return res.json({ ok: true, dish });
   } catch (error) {
     return next(error);
@@ -109,6 +113,7 @@ export async function deleteAdminDish(req, res, next) {
   try {
     const deleted = await deleteDish(req.params.slug);
     if (!deleted) return res.status(404).json({ ok: false, error: "الطبق مش موجود" });
+    await triggerRevalidate({ tags: ["dishes"], paths: ["/menu", "/"] });
     return res.json({ ok: true });
   } catch (error) {
     return next(error);

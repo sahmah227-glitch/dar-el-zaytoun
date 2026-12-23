@@ -6,7 +6,7 @@ import { MobileReserveBar } from "@/components/MobileReserveBar";
 import { categoryName } from "@/data/restaurant";
 import { fetchDish, fetchDishes } from "@/lib/api";
 import { formatPrice } from "@/lib/format";
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 export async function generateMetadata({ params }) {
     const { id } = await params;
     const dish = await fetchDish(id);
