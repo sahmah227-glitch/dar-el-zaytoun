@@ -5,10 +5,12 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { AdminDashboard } from "@/components/AdminDashboard";
 import { AdminDishes } from "@/components/AdminDishes";
+import { AdminSettings } from "@/components/AdminSettings";
 
 const SECTIONS = [
   { id: "reservations", label: "الحجوزات" },
   { id: "dishes", label: "الأطباق" },
+  { id: "settings", label: "إعدادات المطعم" },
 ];
 
 export function AdminPanel() {
@@ -51,7 +53,9 @@ export function AdminPanel() {
       </div>
 
       <div className="mt-7">
-        {section === "reservations" ? <AdminDashboard /> : <AdminDishes />}
+        {section === "reservations" ? <AdminDashboard /> : null}
+        {section === "dishes" ? <AdminDishes /> : null}
+        {section === "settings" ? <AdminSettings /> : null}
       </div>
     </div>
   );

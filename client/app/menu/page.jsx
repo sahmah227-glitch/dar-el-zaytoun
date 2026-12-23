@@ -1,13 +1,14 @@
 import { MenuBrowser } from "@/components/MenuBrowser";
 import { MobileReserveBar } from "@/components/MobileReserveBar";
-import { categories } from "@/data/restaurant";
 import { fetchDishes } from "@/lib/api";
+import { fetchSettings } from "@/lib/settings";
 export const revalidate = 300;
 export const metadata = {
     title: "المنيو",
     description: "منيو دار الزيتون: مقبلات، أطباق رئيسية، مشويات على الفحم، حلويات ومشروبات.",
 };
 export default async function MenuPage() {
+    const restaurant = await fetchSettings();
     const dishes = await fetchDishes();
     return (<div className="pb-36 pt-24 sm:pb-10 sm:pt-32">
       <div className="shell">
@@ -21,7 +22,7 @@ export default async function MenuPage() {
         </header>
 
         <div className="mt-10">
-          <MenuBrowser dishes={dishes} categories={categories}/>
+          <MenuBrowser dishes={dishes} categories={restaurant.categories}/>
         </div>
       </div>
       <MobileReserveBar />

@@ -5,13 +5,14 @@ import { HoursList } from "@/components/HoursList";
 import { MobileReserveBar } from "@/components/MobileReserveBar";
 import { Reveal } from "@/components/Reveal";
 import { SectionHeading } from "@/components/SectionHeading";
-import { restaurant } from "@/data/restaurant";
+import { fetchSettings } from "@/lib/settings";
 import { fetchDishes } from "@/lib/api";
 import { formatTime } from "@/lib/format";
 import { cairoNow, hoursByDay, isOpenNow, nextOpening } from "@/lib/hours";
 // ISR: الصفحة بتتحدث كل دقيقة (فيها حالة "مفتوح دلوقتي")
 export const revalidate = 60;
 export default async function HomePage() {
+    const restaurant = await fetchSettings();
     const allDishes = await fetchDishes();
     const featured = allDishes.filter((dish) => dish.featured).slice(0, 6);
     const open = isOpenNow();
@@ -135,7 +136,7 @@ export default async function HomePage() {
           <div>
             <SectionHeading eyebrow="زورنا" title="الفرع والمواعيد"/>
             <div className="mt-8">
-              <HoursList />
+              <HoursList groups={restaurant.hours} />
             </div>
 
             <dl className="mt-6 space-y-4 text-sm">

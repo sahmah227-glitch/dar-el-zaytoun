@@ -1,13 +1,14 @@
 import Link from "next/link";
 import { HoursList } from "@/components/HoursList";
 import { MapEmbed } from "@/components/MapEmbed";
-import { restaurant } from "@/data/restaurant";
+import { fetchSettings } from "@/lib/settings";
 export const metadata = {
     title: "تواصل معنا",
     description: "عنوان دار الزيتون في المعادي، أرقام التليفون، مواعيد العمل، والخريطة.",
 };
 const MAP_EMBED = "https://maps.google.com/maps?q=29.9602,31.2569&z=16&hl=ar&output=embed";
-export default function ContactPage() {
+export default async function ContactPage() {
+    const restaurant = await fetchSettings();
     return (<div className="pb-28 pt-24 sm:pb-6 sm:pt-32">
       <div className="shell">
         <header className="max-w-2xl">
@@ -66,7 +67,7 @@ export default function ContactPage() {
             <div className="card p-6">
               <h2 className="text-lg text-espresso">مواعيد العمل</h2>
               <div className="mt-4">
-                <HoursList />
+                <HoursList groups={restaurant.hours} />
               </div>
               <p className="mt-4 text-xs leading-relaxed text-espresso/50">
                 آخر أوردر قبل الإغلاق بنص ساعة. في رمضان المواعيد بتتغير — بنعلنها على الصفحة الرئيسية.

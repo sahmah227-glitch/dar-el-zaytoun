@@ -1,5 +1,20 @@
 import { restaurant, hoursGroups, categories } from "@/data/restaurant";
 
+/** توحيد شكل الإعدادات الجاية من الـ API مع الشكل اللي الكومبوننتس متوقعاه */
+function normalize(settings) {
+  return {
+    ...restaurant,
+    ...settings,
+    story: settings.home?.story ?? restaurant.story,
+    features: settings.home?.features ?? restaurant.features,
+    policies: settings.home?.policies ?? restaurant.policies,
+    heroImage: settings.home?.heroImage ?? "/images/site/hero.webp",
+    aboutImage: settings.home?.aboutImage ?? "/images/site/about.webp",
+    hours: Array.isArray(settings.hours) && settings.hours.length > 0 ? settings.hours : hoursGroups,
+    categories: Array.isArray(settings.categories) && settings.categories.length > 0 ? settings.categories : categories,
+  };
+}
+
 /** إعدادات المطعم بتيجي من الـ API — ولو الـ API واقع بنرجع للبيانات الافتراضية عشان الصفحة تفضل شغالة */
 export async function fetchSettings() {
   const url = `${process.env.API_URL || process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000"}/api/settings`;
@@ -8,7 +23,7 @@ export async function fetchSettings() {
     if (!response.ok) throw new Error(`status ${response.status}`);
     const data = await response.json();
     if (!data?.settings) throw new Error("empty settings");
-    return data.settings;
+    return normalize(data.settings);
   } catch (error) {
     console.warn("[settings] بنستخدم الإعدادات الافتراضية:", error.message);
     return {

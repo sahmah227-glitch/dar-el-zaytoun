@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { restaurant } from "@/data/restaurant";
+import { useSettings } from "@/components/SettingsProvider";
 import { CartLink } from "@/components/CartLink";
 const links = [
     { href: "/", label: "الرئيسية" },
@@ -19,6 +19,7 @@ function Emblem({ className }) {
     </svg>);
 }
 export function SiteHeader() {
+    const restaurant = useSettings();
     const pathname = usePathname();
     const [scrolled, setScrolled] = useState(false);
     const [open, setOpen] = useState(false);

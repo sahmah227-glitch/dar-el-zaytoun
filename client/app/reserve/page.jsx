@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { HoursList } from "@/components/HoursList";
 import { ReservationForm } from "@/components/ReservationForm";
-import { restaurant } from "@/data/restaurant";
+import { fetchSettings } from "@/lib/settings";
 import { cairoToday, slotsByWeekday } from "@/lib/hours";
 import { addDays } from "@/lib/validation";
 import { PickedDishes } from "@/components/PickedDishes";
@@ -10,7 +10,8 @@ export const metadata = {
     title: "حجز طاولة",
     description: "احجز طاولتك في دار الزيتون في دقيقة واحدة — اختار اليوم والميعاد وعدد الأفراد.",
 };
-export default function ReservePage() {
+export default async function ReservePage() {
+    const restaurant = await fetchSettings();
     const today = cairoToday();
     const maxDate = addDays(today, restaurant.reservation.windowDays);
     const slots = slotsByWeekday();
@@ -37,7 +38,7 @@ export default function ReservePage() {
             <div className="card p-6">
               <h2 className="text-lg text-espresso">مواعيد العمل</h2>
               <div className="mt-4">
-                <HoursList />
+                <HoursList groups={restaurant.hours} />
               </div>
               <div className="hairline my-5"/>
               <p className="text-xs font-semibold text-espresso/45">العنوان</p>

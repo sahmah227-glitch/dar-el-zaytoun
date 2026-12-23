@@ -1,6 +1,8 @@
+"use client";
 import Link from "next/link";
-import { restaurant } from "@/data/restaurant";
+import { useSettings } from "@/components/SettingsProvider";
 export function MobileReserveBar() {
+    const restaurant = useSettings();
     return (<div className="fixed inset-x-0 bottom-0 z-40 border-t border-espresso/10 bg-cream/95 p-3 backdrop-blur sm:hidden">
       <div className="flex items-center gap-2">
         <Link href="/reserve" className="btn-gold flex-1 py-3">

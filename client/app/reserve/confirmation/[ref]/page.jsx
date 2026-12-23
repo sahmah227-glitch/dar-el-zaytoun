@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { restaurant } from "@/data/restaurant";
+import { fetchSettings } from "@/lib/settings";
 import { fetchReservation } from "@/lib/api";
 import { formatArabicDate, formatPhone, formatTime } from "@/lib/format";
 export const dynamic = "force-dynamic";
@@ -14,6 +14,7 @@ const STATUS = {
     cancelled: { label: "ملغي", className: "border-clay/35 bg-clay/10 text-clay", note: "الحجز ده ملغي. تقدر تحجز من جديد في أي وقت." },
 };
 export default async function ConfirmationPage({ params }) {
+    const restaurant = await fetchSettings();
     const { ref } = await params;
     const reservation = await fetchReservation(decodeURIComponent(ref).toUpperCase());
     if (!reservation)

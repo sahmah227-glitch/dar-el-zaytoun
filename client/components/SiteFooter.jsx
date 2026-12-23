@@ -1,5 +1,7 @@
+"use client";
 import Link from "next/link";
-import { hoursGroups, restaurant } from "@/data/restaurant";
+import { hoursGroups } from "@/data/restaurant";
+import { useSettings } from "@/components/SettingsProvider";
 import { formatTime } from "@/lib/format";
 const quickLinks = [
     { href: "/", label: "الرئيسية" },
@@ -8,6 +10,8 @@ const quickLinks = [
     { href: "/contact", label: "تواصل معنا" },
 ];
 export function SiteFooter() {
+    const restaurant = useSettings();
+    const hours = restaurant.hours ?? hoursGroups;
     return (<footer className="relative mt-14 overflow-hidden bg-panel text-espresso">
       <div className="pointer-events-none absolute -top-32 start-1/2 h-64 w-[38rem] -translate-x-1/2 rounded-full bg-gold/10 blur-3xl"/>
       <div className="shell relative py-14 sm:py-16">
@@ -36,7 +40,7 @@ export function SiteFooter() {
           <div>
             <h2 className="text-sm font-bold text-espresso">مواعيد العمل</h2>
             <ul className="mt-4 space-y-3 text-sm text-espresso/70">
-              {hoursGroups.map((group) => (<li key={group.label}>
+              {hours.map((group) => (<li key={group.label}>
                   <span className="block text-espresso/90">{group.label}</span>
                   <span className="num mt-0.5 block text-espresso/60">
                     {formatTime(group.open)} – {formatTime(group.close)}
