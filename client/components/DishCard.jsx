@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { AddToCartButton } from "@/components/AddToCartButton";
 
 const TAG_STYLES = {
   "الأكثر طلبًا": "border-gold/40 bg-gold/15 text-brass",
@@ -11,10 +12,12 @@ const TAG_STYLES = {
 
 export function DishCard({ dish, priority = false }) {
   return (
-    <Link
-      href={`/menu/${dish.id}`}
-      className="group flex h-full flex-col overflow-hidden rounded-3xl border border-espresso/10 bg-surface shadow-card transition duration-500 hover:-translate-y-1 hover:shadow-soft focus-visible:-translate-y-1"
-    >
+    <div className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-espresso/10 bg-surface shadow-card transition duration-500 hover:-translate-y-1 hover:shadow-soft focus-within:-translate-y-1">
+      <Link
+        href={`/menu/${dish.id}`}
+        aria-label={`${dish.nameAr} — تفاصيل الطبق`}
+        className="absolute inset-0 z-10 rounded-3xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold"
+      />
       <div className="relative aspect-[4/3] overflow-hidden bg-sand">
         <Image
           src={dish.image}
@@ -48,13 +51,18 @@ export function DishCard({ dish, priority = false }) {
         </div>
         <p className="mt-0.5 font-latin text-xs tracking-[0.18em] text-brass/90">{dish.name}</p>
         <p className="mt-2 text-sm leading-relaxed text-espresso/65">{dish.description}</p>
-        <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-brass opacity-0 transition group-hover:opacity-100">
-          تفاصيل الطبق
-          <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" aria-hidden="true">
-            <path d="M14 6l-6 6 6 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-        </span>
+        <div className="mt-3 flex items-center justify-between gap-3">
+          <span className="inline-flex items-center gap-1 text-xs font-semibold text-brass opacity-0 transition group-hover:opacity-100">
+            تفاصيل الطبق
+            <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" aria-hidden="true">
+              <path d="M14 6l-6 6 6 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </span>
+          <span className="relative z-20">
+            <AddToCartButton dish={dish} />
+          </span>
+        </div>
       </div>
-    </Link>
+    </div>
   );
 }

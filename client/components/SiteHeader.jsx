@@ -3,6 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { restaurant } from "@/data/restaurant";
+import { CartLink } from "@/components/CartLink";
 const links = [
     { href: "/", label: "الرئيسية" },
     { href: "/menu", label: "المنيو" },
@@ -77,6 +78,8 @@ export function SiteHeader() {
               <path d="M6.6 3.5h2.2l1.4 3.6-1.8 1.3a11.5 11.5 0 0 0 5.2 5.2l1.3-1.8 3.6 1.4v2.2c0 1.2-1 2.2-2.2 2.2A15.6 15.6 0 0 1 4.4 5.7c0-1.2 1-2.2 2.2-2.2Z" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round"/>
             </svg>
           </a>
+
+          <CartLink transparent={transparent} />
 
           <Link href="/reserve" className={`hidden rounded-full px-5 py-2.5 text-sm font-bold transition sm:inline-flex ${transparent
             ? "bg-gold text-espresso hover:bg-[#d6b03a]"
