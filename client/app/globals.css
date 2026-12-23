@@ -1,0 +1,194 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: "Noto Kufi Arabic";
+  --font-heading: "Noto Kufi Arabic";
+  --font-body: "Cairo";
+  --font-latin: "Space Mono";
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-cream font-body text-espresso antialiased;
+    color-scheme: dark;
+    font-size: 16px;
+    line-height: 1.85;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-heading font-black leading-[1.2];
+    letter-spacing: -0.01em;
+  }
+
+  ::selection {
+    background: rgba(242, 84, 45, 0.3);
+  }
+
+  :focus-visible {
+    outline: 2px solid #F2542D;
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  .num {
+    direction: ltr;
+    unicode-bidi: isolate;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer components {
+  .shell {
+    @apply mx-auto w-full max-w-shell px-5 sm:px-8;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-[0.95rem] font-semibold transition duration-300 active:scale-[0.98];
+  }
+
+  .btn-gold {
+    @apply btn bg-gold text-espresso shadow-[0_12px_30px_-16px_rgba(201,162,39,0.95)] hover:bg-[#d6b03a];
+  }
+
+  .btn-dark {
+    @apply btn bg-espresso text-cream hover:bg-bark;
+  }
+
+  .btn-outline {
+    @apply btn border border-espresso/25 text-espresso hover:border-espresso/60 hover:bg-espresso/[0.04];
+  }
+
+  .btn-light-outline {
+    @apply btn border border-espresso/45 text-espresso hover:border-espresso hover:bg-espresso/10;
+  }
+
+  .eyebrow {
+    @apply font-latin text-[0.78rem] uppercase tracking-[0.34em] text-brass;
+  }
+
+  .eyebrow-ar {
+    @apply text-sm font-semibold text-brass;
+  }
+
+  .card {
+    @apply rounded-3xl border border-espresso/10 bg-surface shadow-card;
+  }
+
+  .field {
+    @apply w-full rounded-2xl border border-espresso/15 bg-panel px-4 py-3 text-espresso transition placeholder:text-espresso/35 focus:border-gold focus:outline-none focus:ring-4 focus:ring-gold/15;
+  }
+
+  .field-error {
+    @apply border-clay/60 focus:border-clay focus:ring-clay/10;
+  }
+
+  .label {
+    @apply mb-2 block text-sm font-semibold text-espresso/80;
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition:
+      opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  .hairline {
+    @apply h-px w-full bg-gradient-to-l from-transparent via-espresso/15 to-transparent;
+  }
+
+
+  .page-enter {
+    animation: page-fade 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @keyframes page-fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  /* رفع الكارت عند المرور بالماوس */
+  .card-lift {
+    transition:
+      transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.45s ease;
+  }
+
+  .card-lift:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 26px 60px -34px rgba(0, 0, 0, 0.95);
+    border-color: rgba(242, 84, 45, 0.35);
+  }
+
+  .card-lift img {
+    transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .card-lift:hover img {
+    transform: scale(1.045);
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[0.7rem] font-semibold leading-none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .page-enter,
+  .card-lift {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* خريطة Leaflet: دبوس بهوية المطعم */
+.zaytoun-pin { background: transparent; border: 0; }
+.zaytoun-pin__dot {
+  display: block; width: 22px; height: 22px; border-radius: 999px;
+  background: #F2542D; border: 3px solid #0C0B0A;
+  box-shadow: 0 0 0 5px rgba(242, 84, 45, 0.28);
+}
+.leaflet-container .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) brightness(0.92) contrast(0.9) saturate(0.55); }
+.leaflet-container { background: #141312; font-family: var(--font-body, sans-serif); }
+.leaflet-container .leaflet-control-attribution {
+  background: rgba(12, 11, 10, 0.78); color: #F3EFE7; font-size: 10px;
+}
+.leaflet-container .leaflet-control-attribution a { color: #F09A72; }
+.leaflet-bar a { background: #171614; color: #F3EFE7; border-color: rgba(243, 239, 231, 0.15); }
+.leaflet-bar a:hover { background: #221f1c; color: #F3EFE7; }

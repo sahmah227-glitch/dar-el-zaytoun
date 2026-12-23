@@ -1,0 +1,72 @@
+/**
+ * كل الاتصالات بالـ API بتمر من هنا.
+ * السيرفر (Express) هو مصدر البيانات الوحيد — مفيش وصول مباشر لقاعدة البيانات من Next.
+ */
+export const API_URL = process.env.API_URL || process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000";
+
+class ApiError extends Error {
+  constructor(message, status, fieldErrors) {
+    super(message);
+    this.name = "ApiError";
+    this.status = status;
+    this.fieldErrors = fieldErrors || null;
+  }
+}
+
+export async function apiFetch(path, { method = "GET", body, headers, cookie } = {}) {
+  const response = await fetch(`${API_URL}${path}`, {
+    method,
+    headers: {
+      ...(body ? { "Content-Type": "application/json" } : {}),
+      ...(cookie ? { cookie } : {}),
+      ...headers,
+    },
+    body: body ? JSON.stringify(body) : undefined,
+    cache: "no-store",
+    credentials: "include",
+  });
+
+  const data = await response.json().catch(() => ({}));
+
+  if (!response.ok) {
+    throw new ApiError(data.error || "حصل خطأ في الاتصال بالسيرفر", response.status, data.fieldErrors);
+  }
+
+  return data;
+}
+
+export async function fetchDishes() {
+  const { dishes } = await apiFetch("/api/dishes");
+  return dishes;
+}
+
+export async function fetchDish(slug) {
+  try {
+    const { dish } = await apiFetch(`/api/dishes/${encodeURIComponent(slug)}`);
+    return dish;
+  } catch (error) {
+    if (error.status === 404) return null;
+    throw error;
+  }
+}
+
+export async function fetchReservation(ref) {
+  try {
+    const { reservation } = await apiFetch(`/api/reservations/${encodeURIComponent(ref)}`);
+    return reservation;
+  } catch (error) {
+    if (error.status === 404) return null;
+    throw error;
+  }
+}
+
+/** فحص جلسة الأدمن من داخل Server Component — بنمرر كوكي المتصفح للـ API */
+export async function checkAdminSession(cookieHeader) {
+  if (!cookieHeader) return false;
+  try {
+    await apiFetch("/api/admin/session", { cookie: cookieHeader });
+    return true;
+  } catch {
+    return false;
+  }
+}

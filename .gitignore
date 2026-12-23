@@ -1,7 +1,22 @@
-node_modules
-.next
-out
+# dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# next.js
+.next/
+out/
+build/
+
+# env & secrets
+.env
 .env.local
+.env*.local
+!.env.example
+
+# misc
 *.log
 .DS_Store
 .eslintcache
+coverage/
+downloads/
