@@ -5,6 +5,7 @@ import { ParallaxProvider } from "@/components/Parallax";
 import { StoreProvider } from "@/components/StoreProvider";
 import { SettingsProvider } from "@/components/SettingsProvider";
 import { fetchSettings } from "@/lib/settings";
+import { themeStyle } from "@/lib/theme";
 export async function generateMetadata() {
     const settings = await fetchSettings();
     return {
@@ -31,7 +32,7 @@ export const viewport = {
 };
 export default async function RootLayout({ children }) {
     const settings = await fetchSettings();
-    return (<html lang="ar" dir="rtl">
+    return (<html lang="ar" dir="rtl" style={themeStyle(settings.theme)}>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com"/>
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous"/>

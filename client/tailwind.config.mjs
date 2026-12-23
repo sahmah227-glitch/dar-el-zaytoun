@@ -3,19 +3,20 @@ const config = {
   content: ["./app/**/*.{js,jsx}", "./components/**/*.{js,jsx}", "./data/**/*.js"],
   theme: {
     extend: {
+      // الألوان الأساسية بتيجي من إعدادات المطعم (CSS variables) — الباقي ثابت
       colors: {
-        espresso: "#F3EFE7",
-        bark: "#E6E0D4",
-        wood: "#B7AFA1",
-        cream: "#0C0B0A",
-        sand: "#171614",
-        linen: "#232120",
-        gold: "#F2542D",
-        brass: "#F09A72",
+        espresso: "rgb(var(--c-text) / <alpha-value>)",
+        bark: "rgb(var(--c-text) / 0.88)",
+        wood: "rgb(var(--c-text) / 0.55)",
+        cream: "rgb(var(--c-bg) / <alpha-value>)",
+        sand: "rgb(var(--c-surface) / <alpha-value>)",
+        linen: "rgb(var(--c-surface) / 0.9)",
+        gold: "rgb(var(--c-accent) / <alpha-value>)",
+        brass: "rgb(var(--c-accent-soft) / <alpha-value>)",
         clay: "#FF7A5C",
         olive: "#A9C46C",
-        surface: "#141312",
-        panel: "#0A0908",
+        surface: "rgb(var(--c-surface) / <alpha-value>)",
+        panel: "rgb(var(--c-panel) / <alpha-value>)",
       },
       fontFamily: {
         display: ["var(--font-display)", "serif"],

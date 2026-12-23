@@ -3,6 +3,14 @@
 @tailwind utilities;
 
 :root {
+  /* القيم الافتراضية — الـ layout بيستبدلها بألوان إعدادات المطعم */
+  --c-bg: 12 11 10;
+  --c-surface: 20 19 18;
+  --c-panel: 10 9 8;
+  --c-text: 243 239 231;
+  --c-accent: 242 84 45;
+  --c-accent-soft: 240 154 114;
+
   --font-display: "Noto Kufi Arabic";
   --font-heading: "Noto Kufi Arabic";
   --font-body: "Cairo";
