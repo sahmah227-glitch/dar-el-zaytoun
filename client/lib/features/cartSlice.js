@@ -27,10 +27,13 @@ const cartSlice = createSlice({
     clearCart(state) {
       state.items = [];
     },
+    hydrateCart(state, action) {
+      state.items = Array.isArray(action.payload) ? action.payload : [];
+    },
   },
 });
 
-export const { addItem, removeItem, decreaseItem, clearCart } = cartSlice.actions;
+export const { addItem, removeItem, decreaseItem, clearCart, hydrateCart } = cartSlice.actions;
 
 export const selectCartItems = (state) => state.cart.items;
 export const selectCartCount = (state) => state.cart.items.reduce((total, item) => total + item.qty, 0);

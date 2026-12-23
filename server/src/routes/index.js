@@ -12,10 +12,12 @@ import {
   postLogin,
   postLogout,
 } from "../controllers/admin.controller.js";
+import { getPublicSettings, patchSettings } from "../controllers/settings.controller.js";
 import { requireAdmin } from "../middleware/requireAdmin.js";
 
 const router = Router();
 
+router.get("/settings", getPublicSettings);
 router.get("/dishes", getDishes);
 router.get("/dishes/:slug", getDishBySlug);
 router.post("/reservations", postReservation);
@@ -25,6 +27,7 @@ router.post("/admin/login", postLogin);
 router.post("/admin/logout", postLogout);
 
 router.get("/admin/session", requireAdmin, getSession);
+router.patch("/admin/settings", requireAdmin, patchSettings);
 router.get("/admin/reservations", requireAdmin, getAdminReservations);
 router.patch("/admin/reservations/:id", requireAdmin, patchAdminReservation);
 router.get("/admin/dishes", requireAdmin, getAdminDishes);

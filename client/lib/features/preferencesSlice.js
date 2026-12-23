@@ -15,10 +15,15 @@ const preferencesSlice = createSlice({
     setMenuView(state, action) {
       state.menuView = action.payload === "list" ? "list" : "grid";
     },
+    hydratePreferences(state, action) {
+      const payload = action.payload ?? {};
+      state.locale = payload.locale === "en" ? "en" : "ar";
+      state.menuView = payload.menuView === "list" ? "list" : "grid";
+    },
   },
 });
 
-export const { setLocale, setMenuView } = preferencesSlice.actions;
+export const { setLocale, setMenuView, hydratePreferences } = preferencesSlice.actions;
 export const selectLocale = (state) => state.preferences.locale;
 export const selectMenuView = (state) => state.preferences.menuView;
 
