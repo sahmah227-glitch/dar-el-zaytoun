@@ -4,6 +4,7 @@ import { ReservationForm } from "@/components/ReservationForm";
 import { restaurant } from "@/data/restaurant";
 import { cairoToday, slotsByWeekday } from "@/lib/hours";
 import { addDays } from "@/lib/validation";
+import { PickedDishes } from "@/components/PickedDishes";
 export const dynamic = "force-dynamic";
 export const metadata = {
     title: "حجز طاولة",
@@ -32,6 +33,7 @@ export default function ReservePage() {
           </div>
 
           <aside className="space-y-4 lg:sticky lg:top-28 lg:self-start">
+            <PickedDishes />
             <div className="card p-6">
               <h2 className="text-lg text-espresso">مواعيد العمل</h2>
               <div className="mt-4">

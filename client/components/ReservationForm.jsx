@@ -2,21 +2,25 @@
 import { API_URL } from "@/lib/api";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { resetDraft, selectDraft, updateDraft } from "@/lib/features/reservationSlice";
 import { formatArabicDate, formatTime } from "@/lib/format";
 import { checkReservationRules, reservationSchema } from "@/lib/validation";
 export function ReservationForm({ slotsByWeekday, minDate, maxDate, maxPartySize, phoneDisplay, }) {
     const router = useRouter();
-    const [name, setName] = useState("");
-    const [phone, setPhone] = useState("");
-    const [partySize, setPartySize] = useState("2");
+    const dispatch = useDispatch();
+    const draft = useSelector(selectDraft);
+    const [name, setName] = useState(draft.name);
+    const [phone, setPhone] = useState(draft.phone);
+    const [partySize, setPartySize] = useState(draft.partySize || "2");
     const [date, setDate] = useState("");
-    const [day, setDay] = useState("");
-    const [month, setMonth] = useState("");
-    const [year, setYear] = useState("");
+    const [day, setDay] = useState(draft.day);
+    const [month, setMonth] = useState(draft.month);
+    const [year, setYear] = useState(draft.year);
     const [dateError, setDateError] = useState("");
-    const [time, setTime] = useState("");
-    const [notes, setNotes] = useState("");
+    const [time, setTime] = useState(draft.time);
+    const [notes, setNotes] = useState(draft.notes);
     const [errors, setErrors] = useState({});
     const [submitting, setSubmitting] = useState(false);
     const [formError, setFormError] = useState("");
@@ -37,6 +41,10 @@ export function ReservationForm({ slotsByWeekday, minDate, maxDate, maxPartySize
         const total = year && month ? new Date(Number(year), Number(month), 0).getDate() : 31;
         return Array.from({ length: total }, (_, index) => index + 1);
     }, [year, month]);
+    useEffect(() => {
+        dispatch(updateDraft({ name, phone, partySize, day, month, year, time, notes }));
+    }, [dispatch, name, phone, partySize, day, month, year, time, notes]);
+
     function applyDateParts(nextDay, nextMonth, nextYear) {
         setDay(nextDay);
         setMonth(nextMonth);
@@ -63,6 +71,7 @@ export function ReservationForm({ slotsByWeekday, minDate, maxDate, maxPartySize
         setDate(iso);
     }
     function resetForm() {
+        dispatch(resetDraft());
         setName("");
         setPhone("");
         setPartySize("2");
