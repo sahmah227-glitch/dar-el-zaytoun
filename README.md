@@ -1,11 +1,11 @@
-# Restaurant Website Template
+# Restaurant Website
 
-A production-ready restaurant website: a striking Arabic-first (RTL) storefront, a real online
-reservation system backed by MongoDB, and a password-protected admin panel a non-technical owner can
-actually use.
+A full stack restaurant website: an Arabic-first (RTL) storefront, a working reservation system on
+MongoDB, and a password protected admin panel a non-technical owner can run.
 
-Built as a reusable product: restaurant content (brand, menu, opening hours, contact details, images)
-lives in the database and is managed from the admin panel, not hard-coded in components.
+Everything about the restaurant (name, logo, colours, menu, opening hours, address, contact details,
+social links, homepage copy) lives in the database and is edited from the admin panel. The code stays
+generic, so the same project can be re-branded for another restaurant without touching components.
 
 ![Home page](docs/screenshots/home-desktop.jpg)
 
@@ -13,145 +13,242 @@ lives in the database and is managed from the admin panel, not hard-coded in com
 
 | Layer | Choice |
 | --- | --- |
-| Framework | Next.js 15 (App Router), React 19, JavaScript (no TypeScript) |
-| Styling | Tailwind CSS 3, custom design tokens |
-| Database | MongoDB + Mongoose |
-| Validation | Zod (shared by client and server) |
-| Runtime | Node.js (Next.js server + API route handlers) |
-| Fonts | Google Fonts: Aref Ruqaa, El Messiri, Cairo, Cormorant Garamond |
+| Client | Next.js 15 (App Router), React 19, JavaScript (no TypeScript) |
+| Styling | Tailwind CSS 3 with custom design tokens |
+| State | Redux Toolkit (picks cart, reservation draft, preferences) |
+| API | Node.js + Express 4 (explicit, separate server) |
+| Database | MongoDB + Mongoose 8 |
+| Validation | Zod (shared rules, enforced on the server) |
+| Fonts | Noto Kufi Arabic (headings), Cairo (body), Space Mono (numbers/latin) |
+
+## Architecture
+
+This is a monorepo with two applications and one shared dev command.
+
+```
+restaurant-site/
+├── client/                     Next.js storefront + admin UI
+│   ├── app/                    routes (App Router)
+│   ├── components/             UI components
+│   ├── lib/                    API client, Redux store, helpers
+│   └── data/                   bundled defaults (fallback + seed source)
+├── server/                     Express API
+│   └── src/
+│       ├── routes/             route table
+│       ├── controllers/        request handling
+│       ├── lib/models/         Mongoose schemas
+│       ├── lib/                queries, validation, auth, hours
+│       ├── middleware/         admin guard, error handler
+│       └── seed.js             database seeding
+└── package.json                workspaces + single dev script
+```
+
+**Request flow.** The client never touches MongoDB. Server components call the API through
+`client/lib/api.js`, and browser components call it with `credentials: "include"` for the admin cookie.
+The Express server owns validation, business rules and persistence. The one route that stays in Next
+(`POST /api/revalidate`) is not business logic: it invalidates the Next cache after the API reports a
+write.
+
+**Caching.** Public pages use Incremental Static Regeneration (`/` at 60s, `/menu`, dish pages and
+`/contact` at 300s). Booking, confirmation and admin pages are dynamic. When the admin saves a dish or
+a setting, Express calls the revalidation endpoint with the affected tags, so the change shows on the
+site immediately instead of waiting for the window to expire.
+
+**State.** Redux Toolkit holds the dish picks cart, the reservation draft (in memory only, it contains
+a name and a phone number) and user preferences (locale, menu view). The cart and preferences persist
+in `localStorage` under a versioned key with a small migration, and are rehydrated after mount so
+server and client markup always match.
+
+**Animation.** CSS transitions and `IntersectionObserver` only, no animation library: header that
+shrinks on scroll, light parallax on section images, reveal on scroll, card lift on hover, animated
+page transitions. Everything is disabled under `prefers-reduced-motion: reduce`.
 
 ## Features
 
 **Storefront**
-- Arabic-first RTL layout, mobile-first and responsive down to 360px.
-- Home page with hero, story, featured dishes, opening hours and location card.
-- Menu with category filters, instant search (Arabic and English), and a detail page per dish.
-- Contact page with address, phone/WhatsApp, opening hours and an embedded map.
+- Arabic-first RTL layout, checked down to 360px wide.
+- Home page: hero, story, featured dishes, opening hours, location card.
+- Menu with category filters and instant search in Arabic and English, plus a page per dish.
+- Contact page with address, phone and WhatsApp, opening hours and a Leaflet + OpenStreetMap map
+  (dark tiles, with a local static fallback image so the panel is never empty).
 
 **Reservations**
-- Booking form with date, time slot, party size and notes; time slots are generated from the
-  restaurant's real opening hours (including windows that cross midnight).
-- Validation on both sides: Zod on the server (authoritative) and the same rules in the browser for
-  instant feedback. Rejects past dates, closed days, out-of-hours slots, invalid Egyptian mobile
-  numbers and duplicate bookings.
-- Every booking gets a unique reference code (`DZ-XXXXX`) and a shareable confirmation page.
-- Simple in-memory rate limiting on the public booking endpoint.
+- Booking form with day/month/year selects, time slots generated from the restaurant's real opening
+  hours (including hours that run past midnight), party size and notes.
+- Validation on both sides: Zod on the server (authoritative) and the same rules in the browser.
+  Rejects past dates, closed days, out of hours slots, invalid Egyptian mobile numbers and duplicates.
+- Every booking gets a reference code and a confirmation page that reads the booking from the database.
+- In-memory rate limiting on the public booking endpoint.
 
 **Admin panel** (`/admin`, password protected)
 - Dashboard with totals: all bookings, today, awaiting confirmation, upcoming guests.
-- Reservation list with filters, confirm / cancel / restore actions, notes, and mobile-friendly cards.
-- Dish management: add, edit, hide/show dishes, mark as featured, all reflected on the site instantly.
-- Session is an HMAC-signed HttpOnly cookie (8 hours); password and secret come from env vars.
+- Reservation list with filters, confirm, cancel and restore.
+- Dish management: add, edit, hide, show and delete, reflected on the site immediately.
+- **Restaurant settings page**: identity, contact details, address and coordinates, opening hours,
+  homepage copy and images, theme colours, social links and booking rules.
+- Session is an HMAC signed HttpOnly cookie (8 hours). Password and secret come from environment
+  variables.
 
 **Engineering**
-- Content and data access separated: `data/` holds seed content, `lib/` holds models and queries.
-- Idempotent seed script (`npm run seed`) so the demo restaurant can be re-created at any time.
-- Accessibility: keyboard focus styles, labelled form fields, `prefers-reduced-motion` respected.
-- SEO basics: per-page metadata, Open Graph tags, `robots: noindex` on admin and confirmation pages.
+- Monorepo with npm workspaces and one `npm run dev` that starts API and client together.
+- Validation, error handling and CORS handled once, in Express middleware.
+- Idempotent seed script, so the demo restaurant can be rebuilt at any time.
+- Accessibility: keyboard focus styles, labelled fields, visible focus rings, reduced motion support.
+- SEO: metadata generated from the database, Open Graph tags, `noindex` on admin and confirmation.
 
 ## Screenshots
 
-| Menu | Reservation |
+| Menu | Dish |
 | --- | --- |
-| ![Menu](docs/screenshots/menu-desktop.jpg) | ![Reservation](docs/screenshots/reservation-desktop.jpg) |
+| ![Menu](docs/screenshots/menu-desktop.jpg) | ![Dish](docs/screenshots/dish-desktop.jpg) |
 
-| Admin dashboard | Mobile |
+| Reservation | Contact |
+| --- | --- |
+| ![Reservation](docs/screenshots/reservation-desktop.jpg) | ![Contact](docs/screenshots/contact-desktop.jpg) |
+
+| Admin | Mobile |
 | --- | --- |
 | ![Admin](docs/screenshots/admin-desktop.jpg) | ![Mobile home](docs/screenshots/home-mobile.jpg) |
 
 ## Getting started
 
-### 1. Requirements
+### Requirements
 
 - Node.js 20 or newer
-- A MongoDB database (local, Docker, or MongoDB Atlas)
+- MongoDB 6 or newer, local or on MongoDB Atlas
 
-### 2. Install
+### Install and configure
 
 ```bash
 npm install
-cp .env.example .env.local
+
+cp server/.env.example server/.env
+cp client/.env.example client/.env.local
 ```
 
-### 3. Environment variables
+`server/.env`
 
 ```env
-MONGODB_URI=mongodb://127.0.0.1:27017/dar_el_zaytoun
+MONGODB_URI=mongodb://127.0.0.1:27017/restaurant
+PORT=4000
+CLIENT_ORIGIN=http://localhost:3000
+CLIENT_URL=http://localhost:3000
 ADMIN_PASSWORD=change-me
 AUTH_SECRET=a-long-random-string
+REVALIDATE_SECRET=another-long-random-string
 ```
 
-### 4. Run MongoDB
+`client/.env.local`
 
-Local install: follow the [MongoDB Community guide](https://www.mongodb.com/docs/manual/installation/).
-Docker is the quickest option:
+```env
+NEXT_PUBLIC_API_URL=http://localhost:4000
+API_URL=http://localhost:4000
+REVALIDATE_SECRET=another-long-random-string
+SITE_URL=http://localhost:3000
+```
+
+### Run MongoDB
 
 ```bash
 docker run -d --name restaurant-mongo -p 27017:27017 -v restaurant_data:/data/db mongo:7
 ```
 
-### 5. Seed and run
+### Seed and start
 
 ```bash
-npm run seed        # dishes only
-npm run seed:demo   # dishes + 9 sample reservations
-npm run dev         # http://localhost:3000
+npm run seed     # dishes and restaurant settings
+npm run dev      # API on :4000 and the site on :3000
 ```
 
-The admin panel is at `/admin` — use the `ADMIN_PASSWORD` from your `.env.local`.
+Open http://localhost:3000 and the admin panel at http://localhost:3000/admin with the
+`ADMIN_PASSWORD` from `server/.env`.
 
 ### Scripts
 
-| Command | Description |
+| Command | What it does |
 | --- | --- |
-| `npm run dev` | Development server |
-| `npm run build` | Production build |
-| `npm start` | Run the production build |
-| `npm run seed` | Upsert the demo menu into MongoDB |
-| `npm run seed:demo` | Seed the menu plus sample reservations |
+| `npm run dev` | Runs the API and the client together (concurrently) |
+| `npm run dev:server` | API only, with `node --watch` |
+| `npm run dev:client` | Client only |
+| `npm run build` | Production build of the client |
+| `npm run start` | Starts the API |
+| `npm run start:client` | Starts the built client |
+| `npm run seed` | Seeds dishes and settings |
+| `npm run lint` | Runs ESLint on the client (see the note below) |
 
-## Project structure
+## API
 
-```
-app/
-  api/                        route handlers (bookings, admin auth, dishes)
-  page.jsx                    home
-  menu/page.jsx               menu with filters and search
-  menu/[id]/page.jsx          dish detail
-  reserve/page.jsx            booking form
-  reserve/confirmation/[ref]  booking confirmation
-  admin/page.jsx              admin panel
-  contact/page.jsx            contact and map
-components/                   header, footer, cards, forms, admin panels
-data/restaurant.js            demo restaurant content (seed source)
-lib/
-  db.js                       cached Mongoose connection
-  models/                     Reservation and Dish schemas
-  reservations.js             booking queries and statistics
-  dishes.js                   menu queries, validation and CRUD
-  validation.js               Zod schemas and business rules
-  auth.js                     signed admin session
-  hours.js, format.js, ref.js helpers
-scripts/seed.js               database seeding
-docs/screenshots/             README images
-```
+| Method | Path | Auth | Purpose |
+| --- | --- | --- | --- |
+| `GET` | `/api/health` | public | Health check |
+| `GET` | `/api/settings` | public | Restaurant settings |
+| `GET` | `/api/dishes` | public | Menu, optional `?category=` |
+| `GET` | `/api/dishes/:slug` | public | One dish |
+| `POST` | `/api/reservations` | public | Create a booking |
+| `GET` | `/api/reservations/:ref` | public | Booking by reference |
+| `POST` | `/api/admin/login` | public | Sets the session cookie |
+| `POST` | `/api/admin/logout` | public | Clears the session |
+| `GET` | `/api/admin/session` | admin | Session check |
+| `GET` | `/api/admin/reservations` | admin | Bookings plus stats |
+| `PATCH` | `/api/admin/reservations/:id` | admin | Change status |
+| `GET` `POST` | `/api/admin/dishes` | admin | List and create dishes |
+| `PATCH` `DELETE` | `/api/admin/dishes/:slug` | admin | Update, hide or delete |
+| `PATCH` | `/api/admin/settings` | admin | Update restaurant settings |
 
-## Deploying (free tier)
+## Deploying
 
-1. **Database** — create a free M0 cluster on [MongoDB Atlas](https://www.mongodb.com/atlas), add a
-   database user, allow access from `0.0.0.0/0`, and copy the connection string.
-2. **App** — push the repository to GitHub, then import it on [Vercel](https://vercel.com/new).
-3. **Environment variables** in Vercel: `MONGODB_URI`, `ADMIN_PASSWORD`, `AUTH_SECRET`.
-4. **Seed production** — run `MONGODB_URI="<atlas-uri>" npm run seed` once from your machine.
-5. Deploy. Vercel builds with `npm run build` automatically.
+Three free services cover this project: MongoDB Atlas, Render (API) and Vercel (client).
+
+### 1. Database: MongoDB Atlas
+
+1. Create a free M0 cluster.
+2. Create a database user with a strong password.
+3. Allow network access from `0.0.0.0/0` (Render's outbound IPs are not fixed on the free plan).
+4. Copy the connection string, for example
+   `mongodb+srv://USER:PASS@cluster0.xxxxx.mongodb.net/restaurant?retryWrites=true&w=majority`.
+
+### 2. API: Render
+
+1. New Web Service, connect the repository, set **Root Directory** to `server`.
+2. Build command `npm install`, start command `npm start`.
+3. Environment variables: `MONGODB_URI`, `ADMIN_PASSWORD`, `AUTH_SECRET`, `CLIENT_ORIGIN`,
+   `CLIENT_URL`, `REVALIDATE_SECRET`, and `NODE_ENV=production`.
+4. After the first deploy, seed production once from your machine:
+   `MONGODB_URI="<atlas-uri>" npm run seed --workspace server`
+
+### 3. Client: Vercel
+
+1. Import the same repository, set **Root Directory** to `client`.
+2. Environment variables: `NEXT_PUBLIC_API_URL` and `API_URL` (the Render URL), `REVALIDATE_SECRET`
+   (must match the API), `SITE_URL` (the Vercel URL).
+3. Deploy. Then set `CLIENT_ORIGIN` and `CLIENT_URL` on Render to the Vercel URL and redeploy the API.
+
+### Accounts and secrets you will need
+
+- MongoDB Atlas account and a cluster (free M0)
+- Render account, connected to GitHub
+- Vercel account, connected to GitHub
+- GitHub repository for the project
+
+Nothing is published from this repository automatically. No accounts are created by the code.
 
 ## Customising for another restaurant
 
-- Change brand, copy, hours and contact details in the admin panel (or in `data/restaurant.js` before
-  the first seed).
-- Replace images in `public/images/` (dishes are 4:3, 1200×900).
-- Theme colours live in `tailwind.config.mjs`.
+- Change brand, copy, colours, hours, contact details and images from `/admin` → Restaurant settings.
+- Replace photos in `client/public/images/` (dishes are 4:3, 1200×900).
+- Theme defaults live in `client/tailwind.config.mjs`; the live colours come from the settings document.
+- Seed data lives in `server/src/data/restaurant.js`.
+
+## Notes and limitations
+
+- **Lint has not been run.** `eslint` and `eslint-config-next` are in `client/package.json`, and the
+  `npm run lint` script is wired, but `npm install` kept timing out in the environment this was built
+  in, so the linter was never executed. Nothing in this README claims otherwise.
+- The rate limiter on the booking endpoint is in memory, which is fine for a single instance. Move it
+  to Redis or Mongo if the API is scaled horizontally.
+- The map uses OpenStreetMap tiles through Leaflet. If the tile server is unreachable, a local static
+  map image is shown instead.
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT, see [LICENSE](LICENSE).

@@ -1,6 +1,6 @@
 import crypto from "node:crypto";
 
-export const ADMIN_COOKIE = "dz_admin";
+export const ADMIN_COOKIE = "admin_session";
 export const ADMIN_SESSION_TTL = 1000 * 60 * 60 * 8;
 
 function secret() {

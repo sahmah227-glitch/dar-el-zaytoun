@@ -23,6 +23,7 @@ const { dishes } = await import("./data/restaurant.js");
 const { connectDb, getMongoUri } = await import("./lib/db.js");
 const { Dish } = await import("./lib/models/Dish.js");
 const { Reservation } = await import("./lib/models/Reservation.js");
+const { getSettings } = await import("./lib/settings.js");
 
 function cairoToday() {
   return new Intl.DateTimeFormat("en-CA", {
@@ -92,6 +93,9 @@ if (withDemo) {
   }
   console.log(`الحجوزات التجريبية: ${added} جديدة، الإجمالي ${await Reservation.countDocuments()}.`);
 }
+
+const settings = await getSettings();
+console.log(`إعدادات المطعم: ${settings.nameAr} ✓`);
 
 await mongoose.disconnect();
 console.log("خلصنا ✓");

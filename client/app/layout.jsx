@@ -5,22 +5,25 @@ import { ParallaxProvider } from "@/components/Parallax";
 import { StoreProvider } from "@/components/StoreProvider";
 import { SettingsProvider } from "@/components/SettingsProvider";
 import { fetchSettings } from "@/lib/settings";
-export const metadata = {
-    metadataBase: new URL("http://localhost:3000"),
-    title: {
-        default: "دار الزيتون | مطبخ مصري على الفحم في المعادي",
-        template: "%s | دار الزيتون",
-    },
-    description: "دار الزيتون في المعادي: مشويات على الفحم، كشري وفتة وملوخية وأكل بيت مصري أصيل. احجز طاولتك أونلاين.",
-    keywords: ["مطعم مصري", "مشويات", "المعادي", "دار الزيتون", "حجز طاولة", "أكل بيتي"],
-    openGraph: {
-        title: "دار الزيتون | مطبخ مصري على الفحم",
-        description: "مشويات على الفحم وأكل بيت مصري أصيل في المعادي. احجز طاولتك أونلاين.",
-        locale: "ar_EG",
-        type: "website",
-        images: ["/images/site/hero.webp"],
-    },
-};
+export async function generateMetadata() {
+    const settings = await fetchSettings();
+    return {
+        metadataBase: new URL(process.env.SITE_URL || "http://localhost:3000"),
+        title: {
+            default: settings.seo?.title || `${settings.nameAr} | ${settings.tagline}`,
+            template: `%s | ${settings.nameAr}`,
+        },
+        description: settings.seo?.description || settings.shortDescription,
+        keywords: settings.seo?.keywords ?? [],
+        openGraph: {
+            title: settings.seo?.title || settings.nameAr,
+            description: settings.seo?.description || settings.shortDescription,
+            locale: "ar_EG",
+            type: "website",
+            images: [settings.seo?.ogImage || "/images/site/hero.webp"],
+        },
+    };
+}
 export const viewport = {
     themeColor: "#241610",
     width: "device-width",
