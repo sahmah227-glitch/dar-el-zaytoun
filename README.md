@@ -9,6 +9,8 @@ generic, so the same project can be re-branded for another restaurant without to
 
 ![Home page](docs/screenshots/home-desktop.jpg)
 
+[Watch the home page scroll](docs/home-scroll.mp4) (14 seconds, desktop).
+
 ## Stack
 
 | Layer | Choice |
