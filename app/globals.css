@@ -1,0 +1,135 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: "Aref Ruqaa";
+  --font-heading: "El Messiri";
+  --font-body: "Cairo";
+  --font-latin: "Cormorant Garamond";
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-cream font-body text-espresso antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-heading font-semibold leading-[1.35];
+  }
+
+  ::selection {
+    background: rgba(201, 162, 39, 0.28);
+  }
+
+  :focus-visible {
+    outline: 2px solid #c9a227;
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  .num {
+    direction: ltr;
+    unicode-bidi: isolate;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer components {
+  .shell {
+    @apply mx-auto w-full max-w-shell px-5 sm:px-8;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-[0.95rem] font-semibold transition duration-300 active:scale-[0.98];
+  }
+
+  .btn-gold {
+    @apply btn bg-gold text-espresso shadow-[0_12px_30px_-16px_rgba(201,162,39,0.95)] hover:bg-[#d6b03a];
+  }
+
+  .btn-dark {
+    @apply btn bg-espresso text-cream hover:bg-bark;
+  }
+
+  .btn-outline {
+    @apply btn border border-espresso/25 text-espresso hover:border-espresso/60 hover:bg-espresso/[0.04];
+  }
+
+  .btn-light-outline {
+    @apply btn border border-cream/45 text-cream hover:border-cream hover:bg-cream/10;
+  }
+
+  .eyebrow {
+    @apply font-latin text-[0.78rem] uppercase tracking-[0.34em] text-brass;
+  }
+
+  .eyebrow-ar {
+    @apply text-sm font-semibold text-brass;
+  }
+
+  .card {
+    @apply rounded-3xl border border-espresso/10 bg-white shadow-card;
+  }
+
+  .field {
+    @apply w-full rounded-2xl border border-espresso/15 bg-white px-4 py-3 text-espresso transition placeholder:text-espresso/35 focus:border-gold focus:outline-none focus:ring-4 focus:ring-gold/15;
+  }
+
+  .field-error {
+    @apply border-clay/60 focus:border-clay focus:ring-clay/10;
+  }
+
+  .label {
+    @apply mb-2 block text-sm font-semibold text-espresso/80;
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition:
+      opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  .hairline {
+    @apply h-px w-full bg-gradient-to-l from-transparent via-espresso/15 to-transparent;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[0.7rem] font-semibold leading-none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
