@@ -3,6 +3,8 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { ParallaxProvider } from "@/components/Parallax";
 import { StoreProvider } from "@/components/StoreProvider";
+import { SettingsProvider } from "@/components/SettingsProvider";
+import { fetchSettings } from "@/lib/settings";
 export const metadata = {
     metadataBase: new URL("http://localhost:3000"),
     title: {
@@ -24,7 +26,8 @@ export const viewport = {
     width: "device-width",
     initialScale: 1,
 };
-export default function RootLayout({ children }) {
+export default async function RootLayout({ children }) {
+    const settings = await fetchSettings();
     return (<html lang="ar" dir="rtl">
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com"/>
@@ -33,6 +36,7 @@ export default function RootLayout({ children }) {
       </head>
       <body>
         <StoreProvider>
+        <SettingsProvider settings={settings}>
         <a href="#main" className="sr-only rounded-full bg-espresso px-4 py-2 text-espresso focus:not-sr-only focus:absolute focus:start-4 focus:top-4 focus:z-[60]">
           تخطَّ إلى المحتوى
         </a>
@@ -40,6 +44,7 @@ export default function RootLayout({ children }) {
         <SiteHeader />
         <main id="main">{children}</main>
         <SiteFooter />
+        </SettingsProvider>
         </StoreProvider>
       </body>
     </html>);
