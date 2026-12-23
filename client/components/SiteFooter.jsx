@@ -3,6 +3,7 @@ import Link from "next/link";
 import { hoursGroups } from "@/data/restaurant";
 import { useSettings } from "@/components/SettingsProvider";
 import { formatTime } from "@/lib/format";
+import { TimeRange } from "@/components/TimeRange";
 const quickLinks = [
     { href: "/", label: "الرئيسية" },
     { href: "/menu", label: "المنيو" },
@@ -43,7 +44,7 @@ export function SiteFooter() {
               {hours.map((group) => (<li key={group.label}>
                   <span className="block text-espresso/90">{group.label}</span>
                   <span className="num mt-0.5 block text-espresso/60">
-                    {formatTime(group.open)} – {formatTime(group.close)}
+                    <TimeRange open={group.open} close={group.close}/>
                   </span>
                 </li>))}
             </ul>

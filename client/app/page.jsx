@@ -9,6 +9,7 @@ import { SectionHeading } from "@/components/SectionHeading";
 import { fetchSettings } from "@/lib/settings";
 import { fetchDishes } from "@/lib/api";
 import { formatTime } from "@/lib/format";
+import { TimeRange } from "@/components/TimeRange";
 import { cairoNow, hoursByDay, isOpenNow, nextOpening } from "@/lib/hours";
 // ISR: الصفحة بتتحدث كل دقيقة (فيها حالة "مفتوح دلوقتي")
 export const revalidate = 60;
@@ -62,7 +63,7 @@ export default async function HomePage() {
             <div>
               <p className="text-[0.7rem] font-semibold text-espresso/50">مواعيد النهاردة</p>
               <p className="num mt-1 text-sm font-semibold text-espresso">
-                {todayHours ? `${formatTime(todayHours.open)} – ${formatTime(todayHours.close)}` : "مقفول"}
+                {todayHours ? <TimeRange open={todayHours.open} close={todayHours.close}/> : "مقفول"}
               </p>
             </div>
             <div>

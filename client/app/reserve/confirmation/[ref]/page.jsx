@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { fetchSettings } from "@/lib/settings";
 import { fetchReservation } from "@/lib/api";
 import { formatArabicDate, formatPhone, formatTime } from "@/lib/format";
+import { TimeRange } from "@/components/TimeRange";
 export const dynamic = "force-dynamic";
 export const metadata = {
     title: "تأكيد الحجز",
@@ -77,7 +78,7 @@ export default async function ConfirmationPage({ params }) {
         </div>
 
         <p className="mt-6 text-center text-xs text-espresso/45">
-          {restaurant.nameAr} · {restaurant.address.line1} · مواعيد العمل يوميًا من ١:٠٠ م
+          {restaurant.nameAr} · {restaurant.address.line1} · مواعيد العمل يوميًا: {restaurant.hours?.[0] ? <TimeRange open={restaurant.hours[0].open} close={restaurant.hours[0].close}/> : "١:٠٠ م – ١:٠٠ ص"}
         </p>
       </div>
     </div>);
