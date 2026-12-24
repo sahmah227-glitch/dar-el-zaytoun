@@ -203,36 +203,36 @@ Open http://localhost:3000 and the admin panel at http://localhost:3000/admin wi
 
 ## Deploying
 
-Three free services cover this project: MongoDB Atlas, Render (API) and Vercel (client).
+A free MongoDB Atlas cluster plus two Vercel projects cover this project. The API runs on Vercel as
+a serverless function: `server/api/index.js` exports the same Express app that `server/src/index.js`
+listens with locally, so the code is identical in both places.
 
 ### 1. Database: MongoDB Atlas
 
 1. Create a free M0 cluster.
 2. Create a database user with a strong password.
-3. Allow network access from `0.0.0.0/0` (Render's outbound IPs are not fixed on the free plan).
+3. Allow network access from `0.0.0.0/0` (serverless outbound IPs are not fixed).
 4. Copy the connection string, for example
    `mongodb+srv://USER:PASS@cluster0.xxxxx.mongodb.net/restaurant?retryWrites=true&w=majority`.
 
-### 2. API: Render
+### 2. API project (Vercel)
 
-1. New Web Service, connect the repository, set **Root Directory** to `server`.
-2. Build command `npm install`, start command `npm start`.
-3. Environment variables: `MONGODB_URI`, `ADMIN_PASSWORD`, `AUTH_SECRET`, `CLIENT_ORIGIN`,
-   `CLIENT_URL`, `REVALIDATE_SECRET`, and `NODE_ENV=production`.
-4. After the first deploy, seed production once from your machine:
+1. Import the repository, set **Root Directory** to `server` and the framework preset to **Express**.
+2. Environment variables: `MONGODB_URI`, `ADMIN_PASSWORD`, `REVALIDATE_SECRET`, `CLIENT_ORIGIN`,
+   `CLIENT_URL`. `AUTH_SECRET` is optional and falls back to `ADMIN_PASSWORD`.
+3. Deploy, then seed production once from your machine:
    `MONGODB_URI="<atlas-uri>" npm run seed --workspace server`
 
-### 3. Client: Vercel
+### 3. Client project (Vercel)
 
-1. Import the same repository, set **Root Directory** to `client`.
-2. Environment variables: `NEXT_PUBLIC_API_URL` and `API_URL` (the Render URL), `REVALIDATE_SECRET`
-   (must match the API), `SITE_URL` (the Vercel URL).
-3. Deploy. Then set `CLIENT_ORIGIN` and `CLIENT_URL` on Render to the Vercel URL and redeploy the API.
+1. Import the same repository, set **Root Directory** to `client` and the framework preset to **Next.js**.
+2. Environment variables: `NEXT_PUBLIC_API_URL` and `API_URL` (the API project URL), `REVALIDATE_SECRET`
+   (must match the API), `SITE_URL` (the client URL).
+3. Deploy, then set `CLIENT_ORIGIN` and `CLIENT_URL` on the API project to the client URL and redeploy.
 
 ### Accounts and secrets you will need
 
 - MongoDB Atlas account and a cluster (free M0)
-- Render account, connected to GitHub
 - Vercel account, connected to GitHub
 - GitHub repository for the project
 
