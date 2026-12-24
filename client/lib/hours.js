@@ -12,7 +12,7 @@ for (const group of hoursGroups) {
     for (const day of group.days)
         hoursByDay.set(day, { open: group.open, close: group.close });
 }
-/** مواعيد الحجز المتاحة في يوم معيّن (كل ٣٠ دقيقة) */
+/** Booking slots for a given day, every 30 minutes */
 export function slotsForDay(day) {
     const hours = hoursByDay.get(day);
     if (!hours)
@@ -82,7 +82,7 @@ export function isOpenNow() {
     return false;
 }
 export const dayNames = ["الأحد", "الإثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"];
-/** أقرب ميعاد فتح جاي، للعرض وقت الإغلاق */
+/** Next opening time, shown while the restaurant is closed */
 export function nextOpening() {
     const { day, minutes } = cairoNow();
     for (let offset = 0; offset < 8; offset += 1) {

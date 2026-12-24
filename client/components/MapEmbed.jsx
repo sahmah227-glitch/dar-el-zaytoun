@@ -6,9 +6,9 @@ const LEAFLET_CSS = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";
 const STATIC_MAP = "/images/site/map.webp";
 
 /**
- * خريطة تفاعلية بـ Leaflet + OpenStreetMap (مجانية وبدون API key).
- * تحت الخريطة دايمًا صورة خريطة ثابتة محفوظة محليًا، فالمكان عمره ما يبان فاضي
- * حتى لو التايلز ما حمّلتش (نت بطيء، حجب، أو وضع أوفلاين).
+ * Interactive map with Leaflet and OpenStreetMap (free, no API key).
+ * A static map image always renders under it, so the place never looks empty
+ * even when the tiles fail to load (slow network, blocking, offline).
  */
 export function MapEmbed({ lat, lng, zoom = 16, title = "خريطة الموقع", address, directionsUrl, className = "" }) {
     const hostRef = useRef(null);

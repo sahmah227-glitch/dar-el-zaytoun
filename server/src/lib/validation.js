@@ -28,7 +28,7 @@ export function addDays(iso, days) {
     date.setUTCDate(date.getUTCDate() + days);
     return date.toISOString().slice(0, 10);
 }
-/** قواعد العمل — بتتطبق على السيرفر، والعميل بيستخدمها للتحقق السريع */
+/** Business rules: enforced on the server, reused by the client for quick feedback */
 export function checkReservationRules(input) {
     const today = cairoToday();
     const maxDate = addDays(today, restaurant.reservation.windowDays);

@@ -1,8 +1,8 @@
 import { formatTime } from "@/lib/format";
 
 /**
- * يعرض مدى زمني (من – إلى) بحيث يفضل ترتيب كل وقت سليم مهما كان اتجاه العنصر الأب.
- * كل وقت معزول في bdi بـ direction: ltr، والحاوية rtl عشان الوقت الأول يبقى على اليمين.
+ * Renders a time range (from - to) so each time keeps its order in any parent direction.
+ * Each time sits in a bdi with direction: ltr; the wrapper is rtl so the first time stays on the right.
  */
 export function TimeRange({ open, close, className = "" }) {
   return (<span dir="rtl" className={className}>

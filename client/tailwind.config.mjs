@@ -3,7 +3,7 @@ const config = {
   content: ["./app/**/*.{js,jsx}", "./components/**/*.{js,jsx}", "./data/**/*.js"],
   theme: {
     extend: {
-      // الألوان الأساسية بتيجي من إعدادات المطعم (CSS variables) — الباقي ثابت
+      // Brand colours come from the restaurant settings (CSS variables); the rest is fixed
       colors: {
         espresso: "rgb(var(--c-text) / <alpha-value>)",
         bark: "rgb(var(--c-text) / 0.88)",

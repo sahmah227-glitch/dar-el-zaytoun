@@ -9,7 +9,7 @@ export function StoreProvider({ children }) {
   const storeRef = useRef(null);
   if (!storeRef.current) storeRef.current = makeStore();
 
-  // بنقرأ من localStorage بعد الـ mount بس — عشان مفيش mismatch بين السيرفر والكلاينت
+  // Read localStorage after mount only, so server and client markup match
   useEffect(() => {
     const store = storeRef.current;
     const saved = loadPersisted();

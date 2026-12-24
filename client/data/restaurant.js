@@ -1,6 +1,6 @@
 /**
- * كل محتوى الموقع في الملف ده.
- * عشان تغيّر أي حاجة (الأطباق، الأسعار، العنوان، المواعيد) عدّل هنا وبس.
+ * All site content lives in this file.
+ * To change anything (dishes, prices, address, hours), edit here.
  */
 export const restaurant = {
     nameAr: "دار الزيتون",
@@ -48,7 +48,7 @@ export const restaurant = {
         "إلغاء الحجز مجاني في أي وقت قبل الميعاد.",
     ],
 };
-/** مواعيد العمل — close أصغر من open معناها إن المطعم بيفضل فاتح بعد نص الليل */
+/** Opening hours: a close time smaller than open means the kitchen runs past midnight */
 export const hoursGroups = [
     { label: "السبت – الخميس", days: [6, 0, 1, 2, 3, 4], open: "13:00", close: "01:00" },
     { label: "الجمعة", days: [5], open: "14:00", close: "02:00" },
@@ -61,7 +61,7 @@ export const categories = [
     { id: "drinks", name: "مشروبات", note: "ساقع أو سخن، على مزاجك" },
 ];
 export const dishes = [
-    // مقبلات
+    // Starters
     {
         id: "ful-medames",
         name: "Ful Medames",
@@ -112,7 +112,7 @@ export const dishes = [
         image: "/images/dishes/tabbouleh.webp",
         tags: ["نباتي"],
     },
-    // رئيسي
+    // Mains
     {
         id: "koshari",
         name: "Koshari",
@@ -175,7 +175,7 @@ export const dishes = [
         image: "/images/dishes/mahshi.webp",
         tags: ["نباتي"],
     },
-    // مشويات
+    // Grills
     {
         id: "kofta-kebab",
         name: "Kofta Kebab",
@@ -228,7 +228,7 @@ export const dishes = [
         image: "/images/dishes/grilled-chicken.webp",
         tags: ["على الفحم"],
     },
-    // حلويات
+    // Desserts
     {
         id: "om-ali",
         name: "Om Ali",
@@ -280,7 +280,7 @@ export const dishes = [
         image: "/images/dishes/rice-pudding.webp",
         tags: [],
     },
-    // مشروبات
+    // Drinks
     {
         id: "karkade",
         name: "Karkade",

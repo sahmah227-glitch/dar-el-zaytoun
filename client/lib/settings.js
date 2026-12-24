@@ -1,6 +1,6 @@
 import { restaurant, hoursGroups, categories } from "@/data/restaurant";
 
-/** توحيد شكل الإعدادات الجاية من الـ API مع الشكل اللي الكومبوننتس متوقعاه */
+/** Normalises settings coming from the API into the shape components expect */
 function normalize(settings) {
   return {
     ...restaurant,
@@ -15,7 +15,7 @@ function normalize(settings) {
   };
 }
 
-/** إعدادات المطعم بتيجي من الـ API — ولو الـ API واقع بنرجع للبيانات الافتراضية عشان الصفحة تفضل شغالة */
+/** Settings come from the API; when it is down we fall back to the defaults so the page still renders */
 export async function fetchSettings() {
   const url = `${process.env.API_URL || process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000"}/api/settings`;
   try {

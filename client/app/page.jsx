@@ -11,7 +11,7 @@ import { fetchDishes } from "@/lib/api";
 import { formatTime } from "@/lib/format";
 import { TimeRange } from "@/components/TimeRange";
 import { cairoNow, hoursByDay, isOpenNow, nextOpening } from "@/lib/hours";
-// ISR: الصفحة بتتحدث كل دقيقة (فيها حالة "مفتوح دلوقتي")
+// ISR: refresh every minute, the page shows an open/closed badge
 export const revalidate = 60;
 export default async function HomePage() {
     const restaurant = await fetchSettings();

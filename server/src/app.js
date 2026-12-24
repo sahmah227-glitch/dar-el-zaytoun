@@ -23,7 +23,7 @@ app.use(
 );
 app.use(express.json({ limit: "200kb" }));
 
-/** كل request بتتأكد إن فيه اتصال بالداتابيز — الاتصال نفسه cached فمش بيتفتح كل مرة */
+/** Every request ensures a database connection; the connection is cached, not reopened */
 app.use(async (_req, _res, next) => {
   try {
     await connectDb();

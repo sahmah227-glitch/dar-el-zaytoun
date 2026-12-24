@@ -1,6 +1,6 @@
 /**
- * بعد أي كتابة في الأدمن بنبلّغ Next إن الكاش بتاع الصفحات العامة بطل.
- * لو المتغيرات مش متظبطة (تطوير محلي) بنتجاهل بهدوء.
+ * After an admin write we tell Next that the public pages are stale.
+ * When the variables are missing (local development) we skip it quietly.
  */
 export async function triggerRevalidate({ tags = [], paths = [] } = {}) {
   const clientUrl = process.env.CLIENT_URL;

@@ -1,6 +1,6 @@
 /**
- * حفظ السلة في localStorage.
- * مسودة الحجز مش بتتحفظ — فيها بيانات شخصية (اسم وموبايل) ومالهاش لازمة على الجهاز.
+ * Persists the cart in localStorage.
+ * The reservation draft is not persisted: it holds a name and a phone number that do not belong on the device.
  */
 const STORAGE_KEY = "zaytoun:prefs";
 export const PERSIST_VERSION = 3;
@@ -19,10 +19,10 @@ function sanitizeCart(items) {
     }));
 }
 
-/** ترقية النسخ القديمة بدل ما نرمي بيانات المستخدم */
+/** Upgrade older versions instead of dropping what the user saved */
 export function migrate(saved) {
   if (!saved || typeof saved !== "object") return null;
-  // v1 كان بيحفظ cart.items، وv2 كان بيحفظ preferences كمان — الاتنين بقوا cart بس
+  // v1 stored cart.items, v2 also stored preferences; both are just cart now
   return { cart: sanitizeCart(saved.cart?.items ?? saved.cart) };
 }
 
@@ -48,6 +48,6 @@ export function savePersisted(state) {
       }),
     );
   } catch {
-    // التخزين ممتلئ أو متقفل — مش مشكلة توقف الموقع
+    // Storage is full or blocked: not a reason to break the page
   }
 }

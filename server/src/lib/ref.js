@@ -1,6 +1,6 @@
 import crypto from "node:crypto";
 const ALPHABET = "ACDEFGHJKLMNPQRSTUVWXYZ23456789";
-/** كود حجز زي DZ-7K4QP */
+/** A booking code such as DZ-7K4QP */
 export function randomRef() {
     const bytes = crypto.randomBytes(5);
     let code = "";

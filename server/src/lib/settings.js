@@ -2,7 +2,7 @@ import { connectDb } from "./db.js";
 import { Settings } from "./models/Settings.js";
 import { restaurant, hoursGroups, categories } from "../data/restaurant.js";
 
-/** الإعدادات الافتراضية — بتتزرع مرة واحدة وبعدها بتتحرر من لوحة الأدمن */
+/** Defaults, seeded once and edited from the admin panel afterwards */
 export function defaultSettings() {
   return {
     key: "default",

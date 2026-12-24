@@ -1,14 +1,14 @@
 /**
- * تعبئة قاعدة البيانات بالمنيو الأساسي (وبيانات تجريبية اختيارية للحجوزات).
+ * Fills the database with the base menu (and optional demo reservations).
  *
- *   npm run seed                      ← الأطباق والإعدادات بس
- *   npm run seed -- --with-demo       ← الأطباق والإعدادات + ٩ حجوزات تجريبية
+ *   npm run seed                      - dishes and settings only
+ *   npm run seed -- --with-demo       - dishes and settings plus 9 demo reservations
  */
 import fs from "node:fs";
 import path from "node:path";
 import mongoose from "mongoose";
 
-// تحميل .env.local يدويًا (السكريبت بيشتغل خارج Next)
+// Load .env.local by hand: this script runs outside Next
 const envPath = path.join(process.cwd(), ".env");
 if (fs.existsSync(envPath)) {
   for (const line of fs.readFileSync(envPath, "utf8").split("\n")) {

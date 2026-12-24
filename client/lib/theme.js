@@ -1,4 +1,4 @@
-/** ألوان المطعم بتتحول لـ CSS variables (RGB channels) عشان Tailwind يقدر يستخدمها مع الشفافية */
+/** Restaurant colours become CSS variables (RGB channels) so Tailwind can use them with opacity */
 const DEFAULTS = {
   bg: "12 11 10",
   surface: "20 19 18",

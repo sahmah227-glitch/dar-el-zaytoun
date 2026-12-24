@@ -2,7 +2,7 @@ import mongoose from "mongoose";
 
 const DEFAULT_URI = "mongodb://127.0.0.1:27017/restaurant";
 
-/** Next بيعيد تحميل الملفات كتير في التطوير — بنحتفظ بالاتصال على globalThis عشان مفتحش اتصال كل مرة */
+/** Next reloads modules in development, so the connection is cached on globalThis */
 const cache = (globalThis.__mongoCache ||= { conn: null, promise: null });
 
 export function getMongoUri() {

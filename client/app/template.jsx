@@ -1,7 +1,7 @@
 "use client";
 import { usePathname } from "next/navigation";
 
-/** انتقال ناعم بين الصفحات — opacity فقط عشان ميكسرش العناصر الثابتة */
+/** Soft page transition: opacity only, so fixed elements keep working */
 export default function Template({ children }) {
   const pathname = usePathname();
   return (

@@ -4,8 +4,8 @@ const nextConfig = {
     formats: ["image/avif", "image/webp"],
   },
   /**
-   * الطلبات اللي بتيجي من المتصفح بتروح على نفس الدومين (/api/...) وNext بيحوّلها للسيرفر،
-   * فمش محتاجين رابط API في الكود اللي بيشتغل في المتصفح ولا CORS.
+   * Browser requests go to the same origin (/api/...) and Next proxies them to the API,
+   * so the browser bundle needs no API URL and there is no CORS.
    */
   async rewrites() {
     const api = process.env.API_URL || "http://localhost:4000";

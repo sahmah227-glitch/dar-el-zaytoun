@@ -2,8 +2,8 @@
 import { useEffect } from "react";
 
 /**
- * بارالاكس خفيف لأي عنصر عليه data-parallax="0.1".
- * بيتحرك بالـ transform بس، وبيتوقف تمامًا لو المستخدم طالب تقليل الحركة.
+ * Light parallax for any element with data-parallax="0.1".
+ * Moves with transform only, and stops when the user prefers reduced motion.
  */
 export function ParallaxProvider() {
   useEffect(() => {

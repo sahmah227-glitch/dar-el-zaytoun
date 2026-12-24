@@ -1,8 +1,8 @@
 /**
- * كل الاتصالات بالـ API بتمر من هنا.
- * السيرفر (Express) هو مصدر البيانات الوحيد — مفيش وصول مباشر لقاعدة البيانات من Next.
+ * Every call to the API goes through here.
+ * The Express API is the only data source; Next never touches the database.
  */
-/** في السيرفر بنكلم الـAPI مباشرة، وفي المتصفح بنكلم نفس الدومين وNext بيحوّل الطلب (شوف next.config.mjs) */
+/** Server code calls the API directly; the browser calls its own origin and Next proxies it (see next.config.mjs) */
 export const API_URL =
   typeof window === "undefined"
     ? process.env.API_URL || process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000"
@@ -44,7 +44,7 @@ export async function fetchDishes() {
     const { dishes } = await apiFetch("/api/dishes", { revalidate: 300, tags: ["dishes"] });
     return dishes;
   } catch (error) {
-    // الـ API واقع أو لسه بيقوم — بنعرض حالة فاضية بدل صفحة خطأ
+    // API is down or still waking up: show an empty state instead of an error page
     console.warn("[api] مش قادر أجيب المنيو:", error.message);
     return [];
   }
@@ -70,7 +70,7 @@ export async function fetchReservation(ref) {
   }
 }
 
-/** فحص جلسة الأدمن من داخل Server Component — بنمرر كوكي المتصفح للـ API */
+/** Checks the admin session from a Server Component by forwarding the browser cookie */
 export async function checkAdminSession(cookieHeader) {
   if (!cookieHeader) return false;
   try {
