@@ -108,7 +108,11 @@ page transitions. Everything is disabled under `prefers-reduced-motion: reduce`.
 | --- | --- |
 | ![Reservation](docs/screenshots/reservation-desktop.jpg) | ![Contact](docs/screenshots/contact-desktop.jpg) |
 
-| Admin | Mobile |
+| Reservation confirmation | Admin settings |
+| --- | --- |
+| ![Confirmation](docs/screenshots/confirmation-desktop.jpg) | ![Admin settings](docs/screenshots/admin-settings-desktop.jpg) |
+
+| Admin reservations | Mobile home |
 | --- | --- |
 | ![Admin](docs/screenshots/admin-desktop.jpg) | ![Mobile home](docs/screenshots/home-mobile.jpg) |
 
