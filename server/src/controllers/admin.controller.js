@@ -1,6 +1,7 @@
 import { ADMIN_COOKIE, ADMIN_SESSION_TTL, checkPassword, createSessionToken } from "../lib/auth.js";
 import { createDish, deleteDish, dishInputSchema, listDishes, setDishAvailability, updateDish } from "../lib/dishes.js";
 import { getStats, listReservations, updateReservationStatus } from "../lib/reservations.js";
+import { getOrderStats, listOrders, updateOrderStatus, ORDER_STATUSES } from "../lib/orders.js";
 import { triggerRevalidate } from "../lib/revalidate.js";
 
 const ALLOWED_STATUS = new Set(["pending", "confirmed", "cancelled"]);
@@ -61,6 +62,29 @@ export async function patchAdminReservation(req, res, next) {
     return res.json({ ok: true, reservation });
   } catch (error) {
     return next(error);
+  }
+}
+
+export async function getAdminOrders(req, res, next) {
+  try {
+    const [orders, stats] = await Promise.all([listOrders(), getOrderStats()]);
+    res.json({ ok: true, orders, stats });
+  } catch (error) {
+    next(error);
+  }
+}
+
+export async function patchAdminOrder(req, res, next) {
+  try {
+    const status = typeof req.body?.status === "string" ? req.body.status : "";
+    if (!ORDER_STATUSES.includes(status)) {
+      return res.status(422).json({ ok: false, error: "حالة غير معروفة" });
+    }
+    const order = await updateOrderStatus(req.params.id, status);
+    if (!order) return res.status(404).json({ ok: false, error: "الطلب مش موجود" });
+    return res.json({ ok: true, order });
+  } catch (error) {
+    next(error);
   }
 }
 
