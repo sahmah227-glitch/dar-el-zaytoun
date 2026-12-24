@@ -8,6 +8,7 @@ const quickLinks = [
     { href: "/", label: "الرئيسية" },
     { href: "/menu", label: "المنيو" },
     { href: "/reserve", label: "حجز طاولة" },
+    { href: "/track", label: "تتبّع طلب" },
     { href: "/contact", label: "تواصل معنا" },
 ];
 export function SiteFooter() {

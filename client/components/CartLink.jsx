@@ -8,8 +8,8 @@ export function CartLink({ transparent }) {
 
   return (
     <Link
-      href="/reserve"
-      aria-label={count > 0 ? `اختياراتك: ${count} طبق` : "اختياراتك من المنيو"}
+      href="/checkout"
+      aria-label={count > 0 ? `سلة الطلب: ${count} صنف` : "سلة الطلب"}
       className={`relative grid h-11 w-11 place-items-center rounded-full border transition ${
         transparent ? "border-espresso/25 text-espresso hover:border-gold/60" : "border-espresso/15 text-espresso hover:border-gold/60"
       }`}

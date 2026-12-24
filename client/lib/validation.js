@@ -22,6 +22,40 @@ export const reservationSchema = z.object({
     time: z.string().regex(/^\d{2}:\d{2}$/, "اختار وقت صحيح"),
     notes: z.string().trim().max(300, "الملاحظات أطول من ٣٠٠ حرف").optional().default(""),
 });
+export const orderItemSchema = z.object({
+    id: z.string().trim().min(1).max(80),
+    qty: z.coerce
+        .number()
+        .int("الكمية لازم تكون رقم صحيح")
+        .min(1, "الكمية لازم تكون ١ على الأقل")
+        .max(50, "الكمية كبيرة أوي — كلمنا على التليفون"),
+});
+export const orderSchema = z
+    .object({
+    name: z
+        .string()
+        .trim()
+        .min(3, "اكتب الاسم بالكامل (٣ حروف على الأقل)")
+        .max(60, "الاسم طويل أوي"),
+    phone: z
+        .string()
+        .trim()
+        .transform((value) => value.replace(/[\s\-()]/g, "").replace(/^\+?20/, "0"))
+        .refine((value) => /^01[0125]\d{8}$/.test(value), "رقم موبايل مصري غير صحيح — مثال: 01012345678"),
+    type: z.enum(["delivery", "pickup"], { message: "اختار توصيل ولا استلام من الفرع" }),
+    address: z.string().trim().max(200, "العنوان طويل أوي").optional().default(""),
+    notes: z.string().trim().max(300, "الملاحظات أطول من ٣٠٠ حرف").optional().default(""),
+    items: z.array(orderItemSchema).min(1, "السلة فاضية").max(30, "عدد الأصناف كبير أوي"),
+})
+    .superRefine((value, ctx) => {
+    if (value.type === "delivery" && value.address.trim().length < 10) {
+        ctx.addIssue({
+            code: z.ZodIssueCode.custom,
+            path: ["address"],
+            message: "اكتب العنوان بالتفصيل (١٠ حروف على الأقل)",
+        });
+    }
+});
 export function addDays(iso, days) {
     const [year, month, day] = iso.split("-").map(Number);
     const date = new Date(Date.UTC(year, month - 1, day));

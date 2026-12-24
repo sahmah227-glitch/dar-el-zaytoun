@@ -5,9 +5,11 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { AdminDashboard } from "@/components/AdminDashboard";
 import { AdminDishes } from "@/components/AdminDishes";
+import { AdminOrders } from "@/components/AdminOrders";
 import { AdminSettings } from "@/components/AdminSettings";
 
 const SECTIONS = [
+  { id: "orders", label: "الطلبات" },
   { id: "reservations", label: "الحجوزات" },
   { id: "dishes", label: "الأطباق" },
   { id: "settings", label: "إعدادات المطعم" },
@@ -15,7 +17,7 @@ const SECTIONS = [
 
 export function AdminPanel() {
   const router = useRouter();
-  const [section, setSection] = useState("reservations");
+  const [section, setSection] = useState("orders");
 
   async function logout() {
     await fetch(`${API_URL}/api/admin/logout`, { credentials: "include", method: "POST" });
@@ -53,6 +55,7 @@ export function AdminPanel() {
       </div>
 
       <div className="mt-7">
+        {section === "orders" ? <AdminOrders /> : null}
         {section === "reservations" ? <AdminDashboard /> : null}
         {section === "dishes" ? <AdminDishes /> : null}
         {section === "settings" ? <AdminSettings /> : null}

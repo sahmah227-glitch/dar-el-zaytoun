@@ -60,6 +60,16 @@ export async function fetchDish(slug) {
   }
 }
 
+export async function fetchOrder(ref) {
+  try {
+    const { order } = await apiFetch(`/api/orders/${encodeURIComponent(ref)}`);
+    return order;
+  } catch (error) {
+    if (error.status === 404) return null;
+    throw error;
+  }
+}
+
 export async function fetchReservation(ref) {
   try {
     const { reservation } = await apiFetch(`/api/reservations/${encodeURIComponent(ref)}`);
