@@ -55,7 +55,7 @@ export function PickedDishes() {
         <span className="text-espresso/60">{count} طبق</span>
         <span className="num font-bold text-bark">{total} ج.م</span>
       </div>
-      <Link href="/checkout" className="btn-dark mt-4 block w-full py-2.5 text-center text-sm">
+      <Link href="/checkout" className="btn-gold mt-4 flex min-h-[3.25rem] w-full items-center justify-center py-3.5 text-base font-bold">
         كمّل الطلب
       </Link>
       <p className="mt-2 text-xs leading-relaxed text-espresso/45">

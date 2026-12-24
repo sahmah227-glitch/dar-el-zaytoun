@@ -176,7 +176,11 @@ export function CheckoutForm({ phoneDisplay }) {
 
         {formError ? <p className="mt-4 rounded-xl bg-clay/10 px-4 py-3 text-sm text-clay">{formError}</p> : null}
 
-        <button type="submit" disabled={submitting} className="btn-dark mt-5 w-full py-3 text-sm disabled:opacity-60">
+        <button
+          type="submit"
+          disabled={submitting}
+          className="btn-gold mt-5 w-full min-h-[3.5rem] py-4 text-base font-bold shadow-[0_18px_40px_-18px_rgba(242,84,45,0.9)] disabled:opacity-60"
+        >
           {submitting ? "بنبعت الطلب…" : `أكّد الطلب · ${total} ج.م`}
         </button>
         <p className="mt-3 text-center text-xs text-espresso/45">
@@ -204,7 +208,7 @@ export function CheckoutForm({ phoneDisplay }) {
                       type="button"
                       onClick={() => dispatch(decreaseItem(item.id))}
                       aria-label={`قلل ${item.nameAr}`}
-                      className="grid h-6 w-6 place-items-center rounded-full border border-espresso/15 text-espresso/70 hover:border-gold/50 hover:text-gold"
+                      className="grid h-9 w-9 place-items-center rounded-full border border-espresso/20 text-base text-espresso/70 hover:border-gold/50 hover:text-gold"
                     >
                       −
                     </button>
@@ -212,7 +216,7 @@ export function CheckoutForm({ phoneDisplay }) {
                       type="button"
                       onClick={() => dispatch(removeItem(item.id))}
                       aria-label={`شيل ${item.nameAr}`}
-                      className="grid h-6 w-6 place-items-center rounded-full border border-espresso/15 text-espresso/50 hover:border-clay/50 hover:text-clay"
+                      className="grid h-9 w-9 place-items-center rounded-full border border-espresso/20 text-base text-espresso/50 hover:border-clay/50 hover:text-clay"
                     >
                       ×
                     </button>
