@@ -18,11 +18,11 @@ export function AddToCartButton({ dish, className = "" }) {
       type="button"
       onClick={handleAdd}
       aria-label={`أضف ${dish.nameAr} لاختياراتك`}
-      className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-bold transition ${
-        added ? "border-olive/50 bg-olive/15 text-olive" : "border-espresso/15 text-espresso/75 hover:border-gold/50 hover:text-gold"
+      className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-full border px-5 py-2.5 text-sm font-bold transition ${
+        added ? "border-olive/50 bg-olive/15 text-olive" : "border-gold/45 bg-gold/10 text-brass hover:bg-gold/20"
       } ${className}`}
     >
-      <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" aria-hidden="true">
+      <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" aria-hidden="true">
         <path d="M12 5v14M5 12h14" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
       </svg>
       {added ? "اتضاف" : "أضف"}
