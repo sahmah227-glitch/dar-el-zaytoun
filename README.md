@@ -82,7 +82,19 @@ page transitions. Everything is disabled under `prefers-reduced-motion: reduce`.
 - Every booking gets a reference code and a confirmation page that reads the booking from the database.
 - In-memory rate limiting on the public booking endpoint.
 
+**Orders** (cash on delivery, no online payment)
+- The header cart is a real order flow: dishes go into a Redux Toolkit cart that survives reloads,
+  and `/checkout` collects name, phone, delivery address or branch pickup, and notes.
+- `POST /api/orders` rebuilds every line from the database, so names and prices are snapshotted on
+  the server and the total is calculated there, never trusted from the browser.
+- Each order gets a reference code (`DZ-XXXXX`). `/checkout/[ref]` shows the live status, and
+  `/track` looks an order up by code.
+- Status flow: new -> preparing -> out for delivery (or ready for pickup) -> delivered, plus cancelled.
+- In-memory rate limiting on the public order endpoint.
+
 **Admin panel** (`/admin`, password protected)
+- Orders section: list with status filters, totals (new, preparing, out for delivery, delivered,
+  cancelled, today's orders and today's revenue) and one-click status changes.
 - Dashboard with totals: all bookings, today, awaiting confirmation, upcoming guests.
 - Reservation list with filters, confirm, cancel and restore.
 - Dish management: add, edit, hide, show and delete, reflected on the site immediately.
@@ -192,6 +204,10 @@ Open http://localhost:3000 and the admin panel at http://localhost:3000/admin wi
 | `GET` | `/api/dishes/:slug` | public | One dish |
 | `POST` | `/api/reservations` | public | Create a booking |
 | `GET` | `/api/reservations/:ref` | public | Booking by reference |
+| `POST` | `/api/orders` | public | Create an order (prices come from the database) |
+| `GET` | `/api/orders/:ref` | public | Order by reference |
+| `GET` | `/api/admin/orders` | admin | Orders plus stats |
+| `PATCH` | `/api/admin/orders/:id` | admin | Change order status |
 | `POST` | `/api/admin/login` | public | Sets the session cookie |
 | `POST` | `/api/admin/logout` | public | Clears the session |
 | `GET` | `/api/admin/session` | admin | Session check |
