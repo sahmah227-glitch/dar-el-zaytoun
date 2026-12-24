@@ -257,4 +257,6 @@ Nothing is published from this repository automatically. No accounts are created
 
 ## License
 
-MIT, see [LICENSE](LICENSE).
+Proprietary, all rights reserved. See [LICENSE](LICENSE). No part of this project may be used, copied,
+modified, distributed, hosted or sold, in whole or in part, without prior written permission from the
+copyright holder.

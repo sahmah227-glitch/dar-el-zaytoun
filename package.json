@@ -2,8 +2,12 @@
   "name": "restaurant-site",
   "version": "1.0.0",
   "private": true,
+  "license": "UNLICENSED",
   "description": "Full-stack restaurant website — Next.js client, Express + MongoDB server",
-  "workspaces": ["client", "server"],
+  "workspaces": [
+    "client",
+    "server"
+  ],
   "scripts": {
     "dev": "concurrently -n api,web -c yellow,cyan \"npm:dev:server\" \"npm:dev:client\"",
     "dev:client": "npm run dev --workspace client",
