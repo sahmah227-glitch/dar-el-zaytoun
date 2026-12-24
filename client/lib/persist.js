@@ -1,9 +1,9 @@
 /**
- * حفظ السلة والتفضيلات في localStorage.
+ * حفظ السلة في localStorage.
  * مسودة الحجز مش بتتحفظ — فيها بيانات شخصية (اسم وموبايل) ومالهاش لازمة على الجهاز.
  */
 const STORAGE_KEY = "zaytoun:prefs";
-export const PERSIST_VERSION = 2;
+export const PERSIST_VERSION = 3;
 
 function sanitizeCart(items) {
   if (!Array.isArray(items)) return [];
@@ -19,24 +19,11 @@ function sanitizeCart(items) {
     }));
 }
 
-function sanitizePreferences(prefs) {
-  return {
-    locale: prefs?.locale === "en" ? "en" : "ar",
-    menuView: prefs?.menuView === "list" ? "list" : "grid",
-  };
-}
-
 /** ترقية النسخ القديمة بدل ما نرمي بيانات المستخدم */
 export function migrate(saved) {
   if (!saved || typeof saved !== "object") return null;
-  if (saved.version === PERSIST_VERSION) {
-    return { cart: sanitizeCart(saved.cart), preferences: sanitizePreferences(saved.preferences) };
-  }
-  // v1: cart items كان ممكن تبقى من غير qty، ومفيش menuView
-  return {
-    cart: sanitizeCart(saved.cart?.items ?? saved.cart),
-    preferences: sanitizePreferences(saved.preferences),
-  };
+  // v1 كان بيحفظ cart.items، وv2 كان بيحفظ preferences كمان — الاتنين بقوا cart بس
+  return { cart: sanitizeCart(saved.cart?.items ?? saved.cart) };
 }
 
 export function loadPersisted() {
@@ -58,7 +45,6 @@ export function savePersisted(state) {
       JSON.stringify({
         version: PERSIST_VERSION,
         cart: sanitizeCart(state.cart?.items),
-        preferences: sanitizePreferences(state.preferences),
       }),
     );
   } catch {

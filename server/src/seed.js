@@ -1,8 +1,8 @@
 /**
  * تعبئة قاعدة البيانات بالمنيو الأساسي (وبيانات تجريبية اختيارية للحجوزات).
  *
- *   npm run seed          ← الأطباق بس
- *   npm run seed:demo     ← الأطباق + ٩ حجوزات تجريبية
+ *   npm run seed                      ← الأطباق والإعدادات بس
+ *   npm run seed -- --with-demo       ← الأطباق والإعدادات + ٩ حجوزات تجريبية
  */
 import fs from "node:fs";
 import path from "node:path";

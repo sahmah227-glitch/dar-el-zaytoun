@@ -17,7 +17,7 @@ generic, so the same project can be re-branded for another restaurant without to
 | --- | --- |
 | Client | Next.js 15 (App Router), React 19, JavaScript (no TypeScript) |
 | Styling | Tailwind CSS 3 with custom design tokens |
-| State | Redux Toolkit (picks cart, reservation draft, preferences) |
+| State | Redux Toolkit (dish picks cart, reservation draft) |
 | API | Node.js + Express 4 (explicit, separate server) |
 | Database | MongoDB + Mongoose 8 |
 | Validation | Zod (shared rules, enforced on the server) |
@@ -56,9 +56,9 @@ write.
 a setting, Express calls the revalidation endpoint with the affected tags, so the change shows on the
 site immediately instead of waiting for the window to expire.
 
-**State.** Redux Toolkit holds the dish picks cart, the reservation draft (in memory only, it contains
-a name and a phone number) and user preferences (locale, menu view). The cart and preferences persist
-in `localStorage` under a versioned key with a small migration, and are rehydrated after mount so
+**State.** Redux Toolkit holds the dish picks cart and the reservation draft (in memory only, it contains
+a name and a phone number). The cart persists
+in `localStorage` under a versioned key with a small migration, and is rehydrated after mount so
 server and client markup always match.
 
 **Animation.** CSS transitions and `IntersectionObserver` only, no animation library: header that

@@ -3,7 +3,6 @@ import { useEffect, useRef } from "react";
 import { Provider } from "react-redux";
 import { makeStore } from "@/lib/store";
 import { hydrateCart } from "@/lib/features/cartSlice";
-import { hydratePreferences } from "@/lib/features/preferencesSlice";
 import { loadPersisted, savePersisted } from "@/lib/persist";
 
 export function StoreProvider({ children }) {
@@ -16,7 +15,6 @@ export function StoreProvider({ children }) {
     const saved = loadPersisted();
     if (saved) {
       store.dispatch(hydrateCart(saved.cart));
-      store.dispatch(hydratePreferences(saved.preferences));
     }
 
     let frame = 0;
