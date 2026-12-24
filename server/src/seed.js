@@ -43,7 +43,8 @@ function addDays(iso, days) {
 
 const withDemo = process.argv.includes("--with-demo");
 
-console.log("بنتصل بقاعدة البيانات:", getMongoUri());
+const safeUri = getMongoUri().replace(/\/\/[^@]+@/, "//***@");
+console.log("بنتصل بقاعدة البيانات:", safeUri);
 await connectDb();
 
 let dishesAdded = 0;
