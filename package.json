@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "license": "UNLICENSED",
-  "description": "Full-stack restaurant website — Next.js client, Express + MongoDB server",
+  "description": "Full-stack restaurant website: Next.js client, Express and MongoDB server",
   "workspaces": [
     "client",
     "server"
