@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useDispatch, useSelector } from "react-redux";
 import { clearCart, decreaseItem, removeItem, selectCartCount, selectCartItems, selectCartTotal } from "@/lib/features/cartSlice";
 
@@ -54,9 +55,9 @@ export function PickedDishes() {
         <span className="text-espresso/60">{count} طبق</span>
         <span className="num font-bold text-bark">{total} ج.م</span>
       </div>
-      <a href="/checkout" className="btn-dark mt-4 block w-full py-2.5 text-center text-sm">
+      <Link href="/checkout" className="btn-dark mt-4 block w-full py-2.5 text-center text-sm">
         كمّل الطلب
-      </a>
+      </Link>
       <p className="mt-2 text-xs leading-relaxed text-espresso/45">
         السلة دي للطلب — تقدر تطلب توصيل أو تستلم من الفرع، والدفع كاش عند الاستلام.
       </p>

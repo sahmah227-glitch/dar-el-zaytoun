@@ -8,13 +8,13 @@ export const restaurant = {
     tagline: "مطبخ مصري على الفحم، من قلب المعادي",
     shortDescription: "مشويات على الفحم، طناجر على نار هادية، وعيش بلدي بيتخبز كل يوم. أكل بيت مصري زي ما المفروض يكون.",
     phone: {
-        display: "02 2735 4411",
-        tel: "+20227354411",
+        display: "0120 127 7463",
+        tel: "+201201277463",
     },
     mobile: {
-        display: "0100 442 7788",
-        tel: "+201004427788",
-        whatsapp: "201004427788",
+        display: "0120 127 7463",
+        tel: "+201201277463",
+        whatsapp: "201201277463",
     },
     email: "hello@darelzaytoun.com",
     address: {
