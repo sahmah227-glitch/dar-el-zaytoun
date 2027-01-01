@@ -93,7 +93,7 @@
   }
 
   .field {
-    @apply w-full rounded-2xl border border-espresso/15 bg-panel px-4 py-3 text-espresso transition placeholder:text-espresso/35 focus:border-gold focus:outline-none focus:ring-4 focus:ring-gold/15;
+    @apply w-full rounded-2xl border border-espresso/15 bg-panel px-4 py-3 text-espresso transition placeholder:text-espresso/50 focus:border-gold focus:outline-none focus:ring-4 focus:ring-gold/15;
   }
 
   .field-error {
