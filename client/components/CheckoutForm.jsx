@@ -93,26 +93,32 @@ export function CheckoutForm({ phoneDisplay }) {
           <label className="block">
             <span className="text-xs font-semibold text-espresso/60">الاسم بالكامل</span>
             <input
+              id="order-name"
               type="text"
               value={name}
+              aria-invalid={Boolean(errors.name)}
+              aria-describedby={errors.name ? "order-name-error" : undefined}
               onChange={(event) => setName(event.target.value)}
               placeholder="مثال: سارة أحمد"
               className="mt-1.5 w-full rounded-xl border border-espresso/15 bg-cream/60 px-3.5 py-2.5 text-sm text-espresso outline-none focus:border-gold"
             />
-            {errors.name ? <span className="mt-1 block text-xs text-clay">{errors.name}</span> : null}
+            {errors.name ? <span id="order-name-error" role="alert" className="mt-1 block text-xs text-clay">{errors.name}</span> : null}
           </label>
 
           <label className="block">
             <span className="text-xs font-semibold text-espresso/60">رقم الموبايل</span>
             <input
+              id="order-phone"
               type="tel"
               value={phone}
+              aria-invalid={Boolean(errors.phone)}
+              aria-describedby={errors.phone ? "order-phone-error" : undefined}
               onChange={(event) => setPhone(event.target.value)}
               placeholder="01012345678"
               dir="ltr"
               className="num mt-1.5 w-full rounded-xl border border-espresso/15 bg-cream/60 px-3.5 py-2.5 text-sm text-espresso outline-none focus:border-gold"
             />
-            {errors.phone ? <span className="mt-1 block text-xs text-clay">{errors.phone}</span> : null}
+            {errors.phone ? <span id="order-phone-error" role="alert" className="mt-1 block text-xs text-clay">{errors.phone}</span> : null}
           </label>
         </div>
 
@@ -144,13 +150,16 @@ export function CheckoutForm({ phoneDisplay }) {
           <label className="mt-5 block">
             <span className="text-xs font-semibold text-espresso/60">العنوان</span>
             <textarea
+              id="order-address"
               value={address}
+              aria-invalid={Boolean(errors.address)}
+              aria-describedby={errors.address ? "order-address-error" : undefined}
               onChange={(event) => setAddress(event.target.value)}
               rows={2}
               placeholder="الشارع، رقم العمارة، الدور، علامة مميزة"
               className="mt-1.5 w-full rounded-xl border border-espresso/15 bg-cream/60 px-3.5 py-2.5 text-sm text-espresso outline-none focus:border-gold"
             />
-            {errors.address ? <span className="mt-1 block text-xs text-clay">{errors.address}</span> : null}
+            {errors.address ? <span id="order-address-error" role="alert" className="mt-1 block text-xs text-clay">{errors.address}</span> : null}
           </label>
         ) : (
           <p className="mt-5 rounded-xl bg-surface px-4 py-3 text-xs leading-relaxed text-espresso/60">
@@ -161,20 +170,23 @@ export function CheckoutForm({ phoneDisplay }) {
         <label className="mt-5 block">
           <span className="text-xs font-semibold text-espresso/60">ملاحظات (اختياري)</span>
           <textarea
+            id="order-notes"
             value={notes}
+            aria-invalid={Boolean(errors.notes)}
+            aria-describedby={errors.notes ? "order-notes-error" : undefined}
             onChange={(event) => setNotes(event.target.value)}
             rows={2}
             placeholder="مثال: من غير شطة، الجرس معطل"
             className="mt-1.5 w-full rounded-xl border border-espresso/15 bg-cream/60 px-3.5 py-2.5 text-sm text-espresso outline-none focus:border-gold"
           />
-          {errors.notes ? <span className="mt-1 block text-xs text-clay">{errors.notes}</span> : null}
+          {errors.notes ? <span id="order-notes-error" role="alert" className="mt-1 block text-xs text-clay">{errors.notes}</span> : null}
         </label>
 
         <div className="mt-6 rounded-xl bg-surface px-4 py-3 text-xs leading-relaxed text-espresso/65">
           الدفع كاش عند الاستلام. مفيش دفع أونلاين ومفيش بيانات كارت.
         </div>
 
-        {formError ? <p className="mt-4 rounded-xl bg-clay/10 px-4 py-3 text-sm text-clay">{formError}</p> : null}
+        {formError ? <p role="alert" className="mt-4 rounded-xl bg-clay/10 px-4 py-3 text-sm text-clay">{formError}</p> : null}
 
         <button
           type="submit"
@@ -183,7 +195,7 @@ export function CheckoutForm({ phoneDisplay }) {
         >
           {submitting ? "بنبعت الطلب…" : `أكّد الطلب · ${total} ج.م`}
         </button>
-        <p className="mt-3 text-center text-xs text-espresso/45">
+        <p className="mt-3 text-center text-xs text-espresso/55">
           محتاج مساعدة؟ كلمنا على <span className="num">{phoneDisplay}</span>
         </p>
       </form>
@@ -231,7 +243,7 @@ export function CheckoutForm({ phoneDisplay }) {
             <span className="text-sm text-espresso/60">الإجمالي</span>
             <span className="num text-lg font-bold text-bark">{total} ج.م</span>
           </div>
-          <p className="mt-2 text-xs leading-relaxed text-espresso/45">
+          <p className="mt-2 text-xs leading-relaxed text-espresso/55">
             السعر النهائي بيتحسب من المنيو وقت التأكيد، والتوصيل مجاني داخل المعادي.
           </p>
         </div>

@@ -138,7 +138,7 @@ export function ReservationForm({ slotsByWeekday, minDate, maxDate, maxPartySize
             الاسم بالكامل
           </label>
           <input id="name" name="name" type="text" value={name} onChange={(event) => setName(event.target.value)} placeholder="مثال: سارة أحمد" autoComplete="name" aria-invalid={Boolean(errors.name)} aria-describedby={errors.name ? "name-error" : undefined} className={`field ${errors.name ? "field-error" : ""}`}/>
-          {errors.name ? (<p id="name-error" className="mt-1.5 text-xs font-semibold text-clay">
+          {errors.name ? (<p id="name-error" role="alert" className="mt-1.5 text-xs font-semibold text-clay">
               {errors.name}
             </p>) : null}
         </div>
@@ -148,7 +148,7 @@ export function ReservationForm({ slotsByWeekday, minDate, maxDate, maxPartySize
             رقم الموبايل
           </label>
           <input id="phone" name="phone" type="tel" inputMode="tel" value={phone} onChange={(event) => setPhone(event.target.value)} placeholder="01012345678" autoComplete="tel" dir="ltr" aria-invalid={Boolean(errors.phone)} aria-describedby={errors.phone ? "phone-error" : undefined} className={`field num text-start ${errors.phone ? "field-error" : ""}`}/>
-          {errors.phone ? (<p id="phone-error" className="mt-1.5 text-xs font-semibold text-clay">
+          {errors.phone ? (<p id="phone-error" role="alert" className="mt-1.5 text-xs font-semibold text-clay">
               {errors.phone}
             </p>) : null}
         </div>
@@ -162,7 +162,7 @@ export function ReservationForm({ slotsByWeekday, minDate, maxDate, maxPartySize
                 {count === 1 ? "فرد واحد" : count === 2 ? "فردين" : `${count} أفراد`}
               </option>))}
           </select>
-          {errors.partySize ? (<p id="party-error" className="mt-1.5 text-xs font-semibold text-clay">
+          {errors.partySize ? (<p id="party-error" role="alert" className="mt-1.5 text-xs font-semibold text-clay">
               {errors.partySize}
             </p>) : null}
         </div>
@@ -192,19 +192,19 @@ export function ReservationForm({ slotsByWeekday, minDate, maxDate, maxPartySize
               </select>
             </div>
           </div>
-          {dateError || errors.date ? (<p id="date-error" className="mt-1.5 text-xs font-semibold text-clay">
+          {dateError || errors.date ? (<p id="date-error" role="alert" className="mt-1.5 text-xs font-semibold text-clay">
               {dateError || errors.date}
             </p>) : null}
         </div>
       </div>
 
       <div className="mt-5">
-        <span className="label">الميعاد</span>
+        <span id="time-label" className="label">الميعاد</span>
         {date === "" ? (<p className="rounded-2xl border border-dashed border-espresso/20 bg-sand/40 px-4 py-6 text-center text-sm text-espresso/55">
             اختار اليوم الأول عشان نشوف المواعيد المتاحة.
           </p>) : slots.length === 0 ? (<p className="rounded-2xl border border-dashed border-clay/30 bg-clay/5 px-4 py-6 text-center text-sm text-clay">
             مفيش مواعيد متاحة في اليوم ده. جرّب يوم تاني.
-          </p>) : (<div className={`max-h-56 overflow-y-auto rounded-2xl border p-2 ${errors.time ? "border-clay/50" : "border-espresso/10"}`}>
+          </p>) : (<div role="group" aria-labelledby="time-label" aria-describedby={errors.time ? "time-error" : undefined} className={`max-h-56 overflow-y-auto rounded-2xl border p-2 ${errors.time ? "border-clay/50" : "border-espresso/10"}`}>
             <div className="grid grid-cols-4 gap-2 sm:grid-cols-6">
               {slots.map((slot) => {
                 const selected = time === slot;
@@ -216,7 +216,7 @@ export function ReservationForm({ slotsByWeekday, minDate, maxDate, maxPartySize
             })}
             </div>
           </div>)}
-        {errors.time ? (<p className="mt-1.5 text-xs font-semibold text-clay">{errors.time}</p>) : null}
+        {errors.time ? (<p id="time-error" role="alert" className="mt-1.5 text-xs font-semibold text-clay">{errors.time}</p>) : null}
       </div>
 
       <div className="mt-5">
@@ -230,14 +230,14 @@ export function ReservationForm({ slotsByWeekday, minDate, maxDate, maxPartySize
         </div>
       </div>
 
-      {formError ? (<p className="mt-4 rounded-2xl border border-clay/30 bg-clay/5 px-4 py-3 text-sm font-semibold text-clay">
+      {formError ? (<p role="alert" className="mt-4 rounded-2xl border border-clay/30 bg-clay/5 px-4 py-3 text-sm font-semibold text-clay">
           {formError}
         </p>) : null}
 
       <button type="submit" disabled={submitting} className="btn-gold mt-6 w-full disabled:opacity-60">
         {submitting ? "بنحفظ الحجز…" : "أكّد الحجز"}
       </button>
-      <p className="mt-3 text-center text-xs text-espresso/45">
+      <p className="mt-3 text-center text-xs text-espresso/55">
         مش هتدفع أي حاجة دلوقتي. الحجز بيتأكد بمكالمة تليفون.
       </p>
     </form>);

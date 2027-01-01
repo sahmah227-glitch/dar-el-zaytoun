@@ -32,7 +32,7 @@ export function MenuBrowser({ dishes, categories }) {
     return (<div>
       <div className="sticky top-16 z-30 -mx-5 border-b border-espresso/10 bg-cream/95 px-5 py-4 backdrop-blur sm:top-20 sm:mx-0 sm:rounded-3xl sm:border sm:px-5 sm:shadow-[0_18px_40px_-32px_rgba(36,22,16,0.5)]">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <div className="relative w-full sm:max-w-xs">
+          <div role="search" className="relative w-full sm:max-w-xs">
             <span className="pointer-events-none absolute inset-y-0 start-4 grid place-items-center text-espresso/40">
               <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" aria-hidden="true">
                 <circle cx="11" cy="11" r="6.5" stroke="currentColor" strokeWidth="1.6"/>
@@ -47,12 +47,12 @@ export function MenuBrowser({ dishes, categories }) {
               </button>) : null}
           </div>
 
-          <p className="text-xs font-semibold text-espresso/50 sm:text-sm">
+          <p role="status" aria-live="polite" className="text-xs font-semibold text-espresso/55 sm:text-sm">
             <span className="num">{filtered.length}</span> طبق
           </p>
         </div>
 
-        <div className="mt-3 flex flex-wrap gap-2 pb-1">
+        <div role="group" aria-label="تصفية حسب القسم" className="mt-3 flex flex-wrap gap-2 pb-1">
           <button type="button" onClick={() => setActive("all")} aria-pressed={active === "all"} className={`shrink-0 rounded-full border px-4 py-2 text-sm font-semibold transition ${active === "all"
             ? "border-espresso bg-espresso text-cream"
             : "border-espresso/15 bg-surface text-espresso/70 hover:border-espresso/35 hover:text-espresso"}`}>
@@ -77,7 +77,7 @@ export function MenuBrowser({ dishes, categories }) {
                 setQuery("");
                 setActive("all");
             }} className="btn-outline mt-6">
-            امسح البحث
+            اعرض المنيو كله
           </button>
         </div>) : showGroups ? (<div className="mt-12 space-y-16">
           {grouped.map((group) => (<section key={group.category.id} id={group.category.id} className="scroll-mt-40">
